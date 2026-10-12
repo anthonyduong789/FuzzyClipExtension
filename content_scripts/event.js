@@ -129,6 +129,11 @@ function handleWindowMessage(event) {
     case "new-tab-bookmark":
       window.open(event.data.bookmarkUrl, "_blank").focus();
       break;
+    case "toggleResizeMode":
+      toggleBookmarkModeLayout()
+      console.log("toggleResizeMode")
+      break;
+
     default:
       break;
   }
@@ -147,7 +152,7 @@ function handleKeydown(event) {
     toggleIframe();
   }
   if (event.ctrlKey && event.key === "b") {
-    toggleBookmarkModeLayout(true);
+    // toggleBookmarkModeLayout(true);
     toggleBookmarkMode();
   }
 }
@@ -157,6 +162,9 @@ function handleKeydown(event) {
 // ============================================================
 
 function handleTopBarMouseDown(event) {
+  if (!resizeModeOn) {
+    return
+  }
   makeDraggable(event);
 }
 
@@ -245,17 +253,51 @@ function handleRuntimeMessage(message, sender, sendResponse) {
  * @param {Boolean} bookmarkModeOn
  */
 function toggleBookmarkModeLayout(bookmarkModeOn) {
-  if (bookmarkModeOn) {
+  // will toggle resize to stretchMode
+  resizeModeOn = !resizeModeOn
+  if (resizeModeOn) {
+    wrapper.style.height = `${clampHeight(personal_settings.height)}px`;
+    wrapper.style.width = `${clampWidth(personal_settings.width)}px`;
+    setWrapperPosition(personal_settings.left, personal_settings.top);
+    // requestAnimationFrame(() => {
+    resizeLeftBar.style.cursor = 'ew-resize';
+    resizeBottomBar.style.cursor = 'ns-resize';
+    resizeLeftBottomBar.style.cursor = 'nesw-resize';
+    topBar.style.cursor = 'grab';
+    // });
+
+  } else {
     wrapper.style.height = `${window.innerHeight}px`;
     wrapper.style.width = `${window.innerWidth * 0.8 - 70}px`;
+    wrapper.style.top = '0px';
     wrapper.style.left = `${(window.innerWidth - (window.innerWidth * 0.8 - 70)) / 2}px`;
-  } else {
-    wrapper.style.height = `${clampHeight(personal_settings.height)}px`;
-
-    wrapper.style.width = `${clampWidth(personal_settings.width)}px`;
-
-    setWrapperPosition(personal_settings.left, personal_settings.top);
+    // 2. Clear inline cursor styles so they cleanly fall back to your CSS file rules
+    // requestAnimationFrame forces the browser to paint this right after the layout shift
+    // requestAnimationFrame(() => {
+    resizeLeftBar.style.cursor = 'default';
+    resizeBottomBar.style.cursor = 'default';
+    resizeLeftBottomBar.style.cursor = 'default';
+    topBar.style.cursor = 'default';
+    // });
   }
+
+  // if (resizeModeOn) {
+  //   resizeLeftBar.style.cursor = 'ew-resize';
+  //   resizeBottomBar.style.cursor = 'ns-resize';
+  //   resizeLeftBottomBar.style.cursor = 'nesw-resize';
+  // }
+  // else {
+  //   // Clear the overrides completely
+  //   resizeLeftBar.style.cursor = '';
+  //   resizeBottomBar.style.cursor = '';
+  //   resizeLeftBottomBar.style.cursor = '';
+  // }
+
+  console.log(resizeModeOn)
 }
 
-function expandMode() {}
+//
+
+
+
+

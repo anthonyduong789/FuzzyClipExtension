@@ -104,207 +104,214 @@ function setupResizeHandles() {
 // RESIZING
 // ============================================================
 
-function makeHandle(
-    element,
-    resizeW,
-    resizeH,
-) {
-    // This listener is permanent.
-    //
-    // The pointermove and pointerup listeners created inside
-    // this handler are temporary and removed when resizing ends.
+// function makeHandle(
+//     element,
+//     resizeW,
+//     resizeH,
+// ) {
+//     // This listener is permanent.
+//     //
+//     // The pointermove and pointerup listeners created inside
+//     // this handler are temporary and removed when resizing ends.
 
-    element.addEventListener(
-        "pointerdown",
-        function handleResizeStart(event) {
-            event.preventDefault();
+//     element.addEventListener(
+//         "pointerdown",
+//         function handleResizeStart(event) {
+//             if (!resizeModeOn) {
+//                 element.style.cursor = "default";
+//                 return
+//             }
+//             else {
+//                 element.style.cursor = "pointer";
+//             }
+//             event.preventDefault();
 
-            element.setPointerCapture(
-                event.pointerId,
-            );
-
-
-            // ------------------------------------------------------
-            // Starting values
-            // ------------------------------------------------------
-
-            const startX = event.clientX;
-            const startY = event.clientY;
-
-            const startW =
-                wrapper.offsetWidth;
-
-            const startH =
-                wrapper.offsetHeight;
+//             element.setPointerCapture(
+//                 event.pointerId,
+//             );
 
 
-            // ------------------------------------------------------
-            // Position
-            // ------------------------------------------------------
+//             // ------------------------------------------------------
+//             // Starting values
+//             // ------------------------------------------------------
 
-            const wrapperRect =
-                wrapper.getBoundingClientRect();
+//             const startX = event.clientX;
+//             const startY = event.clientY;
 
-            console.log(
-                `starting wrapper pos ${wrapperRect.top} ${wrapper.left}`,
-            );
+//             const startW =
+//                 wrapper.offsetWidth;
 
-            startRight =
-                window.innerWidth -
-                wrapper.getBoundingClientRect().right;
-
-            wrapper.style.right =
-                startRight + "px";
-
-            wrapper.style.left = "unset";
+//             const startH =
+//                 wrapper.offsetHeight;
 
 
-            // ------------------------------------------------------
-            // Visual state
-            // ------------------------------------------------------
+//             // ------------------------------------------------------
+//             // Position
+//             // ------------------------------------------------------
 
-            wrapper.style.willChange = "width";
+//             const wrapperRect =
+//                 wrapper.getBoundingClientRect();
 
-            wrapper.classList.add("active");
+//             console.log(
+//                 `starting wrapper pos ${wrapperRect.top} ${wrapper.left}`,
+//             );
 
-            console.log(
-                "starting right position:",
-                startRight,
-            );
+//             startRight =
+//                 window.innerWidth -
+//                 wrapper.getBoundingClientRect().right;
 
+//             wrapper.style.right =
+//                 startRight + "px";
 
-            // ------------------------------------------------------
-            // Temporary pointer move
-            // ------------------------------------------------------
-
-            function onMove(event) {
-                if (resizeW) {
-                    const newW =
-                        clampWidth(
-                            startW +
-                            (startX - event.clientX),
-                        );
-
-                    wrapper.style.width =
-                        newW + "px";
-
-                    wrapper.style.right =
-                        startRight + "px";
-                }
-
-                if (resizeH) {
-                    const newH =
-                        clampHeight(
-                            startH +
-                            (event.clientY - startY),
-                        );
-
-                    console.log(
-                        "New height:",
-                        newH,
-                        "min height:",
-                        MIN_H,
-                    );
-
-                    wrapper.style.height =
-                        newH + "px";
-                }
-            }
+//             wrapper.style.left = "unset";
 
 
-            // ------------------------------------------------------
-            // Resize complete
-            // ------------------------------------------------------
+//             // ------------------------------------------------------
+//             // Visual state
+//             // ------------------------------------------------------
 
-            function onUp() {
-                // Remove temporary listeners first.
-                //
-                // This makes sure repeated resizing doesn't leave
-                // old pointermove/pointerup handlers behind.
+//             wrapper.style.willChange = "width";
 
-                element.removeEventListener(
-                    "pointermove",
-                    onMove,
-                );
+//             wrapper.classList.add("active");
 
-                element.removeEventListener(
-                    "pointerup",
-                    onUp,
-                );
+//             console.log(
+//                 "starting right position:",
+//                 startRight,
+//             );
 
 
-                // ----------------------------------------------------
-                // Restore visual state
-                // ----------------------------------------------------
+//             // ------------------------------------------------------
+//             // Temporary pointer move
+//             // ------------------------------------------------------
 
-                wrapper.style.willChange = "auto";
+//             function onMove(event) {
+//                 if (resizeW) {
+//                     const newW =
+//                         clampWidth(
+//                             startW +
+//                             (startX - event.clientX),
+//                         );
 
-                wrapper.classList.remove("active");
+//                     wrapper.style.width =
+//                         newW + "px";
 
+//                     wrapper.style.right =
+//                         startRight + "px";
+//                 }
 
-                // ----------------------------------------------------
-                // Save new dimensions
-                // ----------------------------------------------------
+//                 if (resizeH) {
+//                     const newH =
+//                         clampHeight(
+//                             startH +
+//                             (event.clientY - startY),
+//                         );
 
-                const rect =
-                    wrapper.getBoundingClientRect();
+//                     console.log(
+//                         "New height:",
+//                         newH,
+//                         "min height:",
+//                         MIN_H,
+//                     );
 
-                console.log(
-                    "new left",
-                    rect.left,
-                );
-
-                console.log(
-                    "new top",
-                    rect.top,
-                );
-
-
-                personal_settings.height =
-                    Number(
-                        String(wrapper.style.height)
-                            .replace(/[^\d.-]/g, ""),
-                    );
-
-                personal_settings.width =
-                    Number(
-                        String(wrapper.style.width)
-                            .replace(/[^\d.-]/g, ""),
-                    );
-
-                personal_settings.top =
-                    rect.top;
-
-                personal_settings.left =
-                    rect.left;
+//                     wrapper.style.height =
+//                         newH + "px";
+//                 }
+//             }
 
 
-                console.log(
-                    "storing personal_settings",
-                    personal_settings,
-                );
+//             // ------------------------------------------------------
+//             // Resize complete
+//             // ------------------------------------------------------
+
+//             function onUp() {
+//                 // Remove temporary listeners first.
+//                 //
+//                 // This makes sure repeated resizing doesn't leave
+//                 // old pointermove/pointerup handlers behind.
+
+//                 element.removeEventListener(
+//                     "pointermove",
+//                     onMove,
+//                 );
+
+//                 element.removeEventListener(
+//                     "pointerup",
+//                     onUp,
+//                 );
 
 
-                storeData(
-                    "personal_settings",
-                    personal_settings,
-                );
-            }
+//                 // ----------------------------------------------------
+//                 // Restore visual state
+//                 // ----------------------------------------------------
+
+//                 wrapper.style.willChange = "auto";
+
+//                 wrapper.classList.remove("active");
 
 
-            // ------------------------------------------------------
-            // Register temporary resize listeners
-            // ------------------------------------------------------
+//                 // ----------------------------------------------------
+//                 // Save new dimensions
+//                 // ----------------------------------------------------
 
-            element.addEventListener(
-                "pointermove",
-                onMove,
-            );
+//                 const rect =
+//                     wrapper.getBoundingClientRect();
 
-            element.addEventListener(
-                "pointerup",
-                onUp,
-            );
-        },
-    );
-}
+//                 console.log(
+//                     "new left",
+//                     rect.left,
+//                 );
+
+//                 console.log(
+//                     "new top",
+//                     rect.top,
+//                 );
+
+
+//                 personal_settings.height =
+//                     Number(
+//                         String(wrapper.style.height)
+//                             .replace(/[^\d.-]/g, ""),
+//                     );
+
+//                 personal_settings.width =
+//                     Number(
+//                         String(wrapper.style.width)
+//                             .replace(/[^\d.-]/g, ""),
+//                     );
+
+//                 personal_settings.top =
+//                     rect.top;
+
+//                 personal_settings.left =
+//                     rect.left;
+
+
+//                 console.log(
+//                     "storing personal_settings",
+//                     personal_settings,
+//                 );
+
+
+//                 storeData(
+//                     "personal_settings",
+//                     personal_settings,
+//                 );
+//             }
+
+
+//             // ------------------------------------------------------
+//             // Register temporary resize listeners
+//             // ------------------------------------------------------
+
+//             element.addEventListener(
+//                 "pointermove",
+//                 onMove,
+//             );
+
+//             element.addEventListener(
+//                 "pointerup",
+//                 onUp,
+//             );
+//         },
+//     );
+// }

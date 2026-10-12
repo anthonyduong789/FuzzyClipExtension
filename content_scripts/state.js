@@ -38,3 +38,11 @@ const bookmarkModeLayout = {
   left: '50%',
   margin: '0 0 0 -40%;'
 };
+
+
+// when on will allow you to adjust size otherwise default mode will be 
+// width: 80% - 70px
+// height: 100% innerHeight
+// when false will make handle for resizing null
+
+let resizeModeOn = false

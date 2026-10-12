@@ -244,3 +244,20 @@ sends message to iframe
 
 changs state for bookmarkmode
 
+# resizeButton
+
+Functionality: will fill screen 80% when pressed / will toggle to resize mode after
+
+When button pressed will send message to parent window and toggle function that will change the layout
+
+When on resizeMode?
+  Resizing is allowed and / moving
+
+When on stretchMode?
+- will fill screen 80% when pressed / will toggle to resize mode after
+- will not be able to be moved
+
+
+
+
+

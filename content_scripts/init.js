@@ -23,7 +23,7 @@
 
 async function initialize() {
   await intializeData();
-  setupResizeHandles();
+  // setupResizeHandles();
   setupEventListeners();
   initializeIframe();
 }
