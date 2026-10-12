@@ -80,6 +80,13 @@ export function initSearch(state, domRefs) {
     "input",
     debounce(
       (e) => {
+
+        if (e.target.value[0] === "?") {
+          showHotKeys(domRefs);
+          e.target.value = ''
+
+        }
+
         if (state.mode == "default" || state.mode == "deleteNotes") {
           if (e.target.value === "?") return;
           if (e.target.value[0] === "/") {
