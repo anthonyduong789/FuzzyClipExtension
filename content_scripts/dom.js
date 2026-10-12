@@ -37,7 +37,6 @@ topBar.style.cssText = `
   cursor: grab;
   justify-content: center;
   align-items: center;
-  box-shadow: 0px 2px 10px rgba(0, 0, 0, 0.8);
 `;
 
 topBar.innerHTML = `

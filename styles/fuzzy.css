@@ -73,9 +73,13 @@
   left: 8px;
   width: calc(100% - 20px);
   border-radius: 4px;
-  box-shadow: 0px 2px 10px rgba(0, 0, 0, 0.8);
+
+
   overflow: hidden;
   /* no scroll, no scrollbar */
+
+
+
 }
 
 /* Header */
@@ -88,6 +92,8 @@
   background: #f4f1eb;
   flex-shrink: 0;
   height: 36px;
+
+  /* fills corners */
 }
 
 .ff-left {
@@ -261,43 +267,12 @@
   pointer-events: none;
   z-index: 9999;
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.548);
-  /* border: #070707 1px solid; */
   background: #f4f1eb;
   cursor: grabbing;
   will-change: transform;
   transition: transform 0.6s linear(0, 0.08, 0.52, 1.1, 0.98, 1);
-
-  /* background: var(--color-background-primary);
-
-  border: 0.5px solid var(--color-border-primary);
-  border-radius: var(--border-radius-md);
-  padding: 10px 14px;
-  font-size: 14px;
-  color: var(--color-text-primary);
-  display: flex; align-items: center; gap: 12px;
-  opacity: 0.97;
-  box-shadow: 0 8px 24px rgba(0,0,0,0.14); */
 }
 
-/* #search-input {
-  all: unset;
-  padding: 5px 5px;
-  border: 1px solid var(--border);
-  border-radius: 4px;
-  background: var(--surface);
-  display: block;
-  width: 100%;
-  font-size: 1.2rem;
-  box-sizing: border-box;
-  animation: fadeIn 0.1s ease;
-  transition: background 0.1s;
-} */
-/* #search-input:focus-within {
-  border-color: var(--accent);
-  box-shadow:
-    0 0 0 1px rgba(0, 255, 136, 0.15),
-    0 0 20px rgba(0, 255, 136, 0.05);
-} */
 
 .checkbox-group {
   display: none;
@@ -481,6 +456,9 @@
   width: 100%;
   flex-shrink: 0;
   height: 40px;
+  /* border-radius: 0px 0px 10px 10px; */
+
+
 }
 
 .ff-hints {
@@ -1203,7 +1181,12 @@
   /* display: flex;
   flex-direction: column;
   flex-grow: 1; */
-  height: calc(100% - 76px);
+  /* height: calc(100% - 76px); */
+  height: min-content;
+  max-height: calc(100% - 4px);
+  max-height: calc(100% - 76px);
+
+
 }
 
 .ff-overlay.hidden {
@@ -1254,7 +1237,6 @@
   background: none;
   /* height: auto; */
   /* top: 8px; */
-  box-shadow: none;
   /* box-shadow: 0px 2px 10px rgba(0, 0, 0, 0.8);
   border: 1px solid #aaa; */
 }
@@ -1264,7 +1246,6 @@
   height: min-content;
   max-height: calc(100% - 4px);
   max-height: calc(100% - 46.5px);
-  box-shadow: 0px 2px 10px rgba(0, 0, 0, 0.8);
 }
 
 .ff-container.minmal #results {
@@ -1286,9 +1267,6 @@
 .ff-container.minmal .ff-search-row-wrapper {
   padding: 10px;
   border-radius: 4px 4px 0 0;
-  border-top: 1px solid #aaa;
-  border-left: 1px solid #aaa;
-  border-right: 1px solid #aaa;
 }
 
 
