@@ -62,16 +62,16 @@
 
 .ff-container {
   display: flex;
-  height: calc(100vh - 4px);
+  height: 100vh;
   flex-direction: column;
   background: none;
   color: white;
   font-family: "IBM Plex Mono", monospace;
   border-radius: 16px;
-  position: fixed;
+  /* position: fixed;
   top: 0px;
-  left: 8px;
-  width: calc(100% - 20px);
+  left: 8px; */
+  width: calc(100% - 4px);
   border-radius: 4px;
 
 
@@ -1178,14 +1178,7 @@
 }
 
 .ff-overlay {
-  /* display: flex;
-  flex-direction: column;
-  flex-grow: 1; */
-  /* height: calc(100% - 76px); */
-  height: min-content;
-  max-height: calc(100% - 4px);
-  max-height: calc(100% - 76px);
-
+  height: calc(100% - 40px);
 
 }
 

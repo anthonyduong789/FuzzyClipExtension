@@ -27,10 +27,8 @@ wrapper.classList.add("wrapper");
 const topBar = document.createElement("div");
 
 topBar.style.cssText = `
-  margin-top: 5px;
   display: flex;
-  width: calc(100% - 20px);
-  margin-left: 8px;
+  width: 100%;
   height: 20px;
   background-color: rgb(244, 241, 235);
   border-radius: 10px 10px 0px 0px;

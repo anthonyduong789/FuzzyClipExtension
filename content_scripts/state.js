@@ -18,6 +18,7 @@ let personal_settings = {
   left: 5,
   hide_ui: false,
   start_on_bookmarkmode: false,
+  start_on_resizeModeOn: false
 };
 
 let notes = [];
@@ -45,4 +46,4 @@ const bookmarkModeLayout = {
 // height: 100% innerHeight
 // when false will make handle for resizing null
 
-let resizeModeOn = false
+let resizeModeOn = true
