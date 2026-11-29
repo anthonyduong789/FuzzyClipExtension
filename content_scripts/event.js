@@ -43,7 +43,7 @@ function setupEventListeners() {
   // Outside click
   // ----------------------------------------------------------
 
-  document.addEventListener("click", handleDocumentClick);
+  // document.addEventListener("click", handleDocumentClick);
 
   // ----------------------------------------------------------
   // Chrome extension messages
@@ -115,7 +115,7 @@ function handleWindowMessage(event) {
     // Bookmark navigation is handled by the background worker
     // (see openBookmark in fuzzy/utils.js), not here.
     case "toggleResizeMode":
-      toggleBookmarkModeLayout()
+      toggleBookmarkModeLayout();
       break;
 
     default:
@@ -147,7 +147,7 @@ function handleKeydown(event) {
 
 function handleTopBarMouseDown(event) {
   if (!resizeModeOn) {
-    return
+    return;
   }
   makeDraggable(event);
 }
@@ -237,30 +237,29 @@ function handleRuntimeMessage(message, sender, sendResponse) {
  */
 function toggleBookmarkModeLayout(bookmarkModeOn) {
   // will toggle resize to stretchMode
-  resizeModeOn = !resizeModeOn
+  resizeModeOn = !resizeModeOn;
   if (resizeModeOn) {
     wrapper.style.height = `${clampHeight(personal_settings.height)}px`;
     wrapper.style.width = `${clampWidth(personal_settings.width)}px`;
     setWrapperPosition(personal_settings.left, personal_settings.top);
     // requestAnimationFrame(() => {
-    resizeLeftBar.style.cursor = 'ew-resize';
-    resizeBottomBar.style.cursor = 'ns-resize';
-    resizeLeftBottomBar.style.cursor = 'nesw-resize';
-    topBar.style.cursor = 'grab';
+    resizeLeftBar.style.cursor = "ew-resize";
+    resizeBottomBar.style.cursor = "ns-resize";
+    resizeLeftBottomBar.style.cursor = "nesw-resize";
+    topBar.style.cursor = "grab";
     // });
-
   } else {
     wrapper.style.height = `${window.innerHeight}px`;
     wrapper.style.width = `${window.innerWidth * 0.8 - 70}px`;
-    wrapper.style.top = '0px';
+    wrapper.style.top = "0px";
     wrapper.style.left = `${(window.innerWidth - (window.innerWidth * 0.8 - 70)) / 2}px`;
     // 2. Clear inline cursor styles so they cleanly fall back to your CSS file rules
     // requestAnimationFrame forces the browser to paint this right after the layout shift
     // requestAnimationFrame(() => {
-    resizeLeftBar.style.cursor = 'default';
-    resizeBottomBar.style.cursor = 'default';
-    resizeLeftBottomBar.style.cursor = 'default';
-    topBar.style.cursor = 'default';
+    resizeLeftBar.style.cursor = "default";
+    resizeBottomBar.style.cursor = "default";
+    resizeLeftBottomBar.style.cursor = "default";
+    topBar.style.cursor = "default";
     // });
   }
 
@@ -276,11 +275,7 @@ function toggleBookmarkModeLayout(bookmarkModeOn) {
   //   resizeLeftBottomBar.style.cursor = '';
   // }
 
-  console.log(resizeModeOn)
+  console.log(resizeModeOn);
 }
 
 //
-
-
-
-
