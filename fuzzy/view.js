@@ -16,6 +16,7 @@ import {
 
 
 import { colors } from "./state.js";
+import { escHtml } from "./utils.js";
 
 export function injectMatchStyle(color) {
   let el = document.getElementById("match-style");
@@ -170,7 +171,7 @@ export function displayTags(foundTags, state, domRefs) {
   let results = foundTags
     .map((item, i) => {
       if (state.activeTags.includes(item.tag)) return "";
-      return `<div data-tag="${item.tag}" class="tag-option ${state.ui.selectedTagIndex === i ? "selected" : ""}">${item.tag}</div>`;
+      return `<div data-tag="${escHtml(item.tag)}" class="tag-option ${state.ui.selectedTagIndex === i ? "selected" : ""}">${escHtml(item.tag)}</div>`;
     })
     .join("");
   if (results === "")

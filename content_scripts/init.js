@@ -29,16 +29,14 @@ async function initialize() {
 }
 
 async function intializeData() {
-  const results = await loadAllData();
-  const userBookmarks = await requestBookmarks();
-  notes = results.notes ?? [];
-  tags = results.tags ?? [];
-  bookmarks = userBookmarks ?? [];
+  // The content script only needs layout settings. Notes, tags and bookmarks
+  // are loaded by the extension iframe itself, so they never sit in (or pass
+  // through) the host page.
+  const storedSettings = await loadData("personal_settings");
 
-  if (results.personal_settings) {
-    personal_settings = results.personal_settings;
+  if (storedSettings) {
+    personal_settings = storedSettings;
   }
-  console.log('personal settings applied is', results.personal_settings)
   applyPersonalSettings();
 }
 
@@ -48,9 +46,8 @@ async function intializeData() {
 // ============================================================
 
 function initializeIframe() {
-  // Load stored data before registering the iframeReady
-  // listener so the iframe receives the latest data.
-  // retrieves data first before intializes iframe as to avoid delay with retrieveing bookmarks when dom ready for iframe sending message back to conten scipt
+  // Builds the wrapper + iframe. The iframe (fuzzy.html) loads its own
+  // notes, tags and bookmarks from chrome.storage / the background worker.
 
   iframe.style.cssText = `
     all: unset;

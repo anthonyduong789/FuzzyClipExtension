@@ -60,7 +60,13 @@ function initializeApp() {
   let state = createInitialState(); // fallback initialization
   console.log(state);
 
+  // Only UI signals (focus / mode switch) arrive via postMessage. They carry
+  // no data, and only the embedding window may send them. The host page shares
+  // that window with the content script, so treat them as untrusted hints.
   window.addEventListener("message", (event) => {
+    if (event.source !== window.parent) return;
+    if (!event.data || typeof event.data !== "object") return;
+
     if (event.data.type === "SHOW_BOOKMARKMODE") {
       toggleBookmarkMode(state, domRefs, "bookmark");
       domRefs.input.focus();
@@ -69,15 +75,25 @@ function initializeApp() {
     if (event.data.type === "TOGGLE_IFRAME") {
       domRefs.input.focus();
     }
+  });
 
-    if (event.data.action === "initializeIframe") {
-      console.log("initializeIframe data", event.data);
+  // Data is loaded straight from extension storage / the background worker,
+  // never from postMessage, so the host page can neither read nor forge it.
+  window.addEventListener("DOMContentLoaded", async () => {
+    const [stored, bookmarks] = await Promise.all([
+      chrome.storage.sync.get(null).catch(() => ({})),
+      chrome.runtime
+        .sendMessage({ action: "getBookMarks" })
+        .then((res) => res?.bookmarks ?? [])
+        .catch(() => []),
+    ]);
 
+    {
       state = createInitialState(
-        event.data.notes,
-        event.data.personal_settings,
-        event.data.tags,
-        event.data.bookmarks,
+        stored.notes ?? [],
+        stored.personal_settings,
+        stored.tags ?? [],
+        bookmarks,
       );
       if (state.settings.start_on_bookmarkmode) {
         state.mode = "bookmark";
@@ -100,15 +116,7 @@ function initializeApp() {
       if (state.settings.start_on_bookmarkmode) {
         toggleBookmarkMode(state, domRefs, "bookmark");
       } else triggerRender(state, domRefs);
-
-      console.log(state.settings);
-      console.log(state.bookmarks);
     }
-  });
-
-  window.addEventListener("DOMContentLoaded", () => {
-    console.log("DOMContentLoaded");
-    window.parent.postMessage({ action: "iframeReady" }, "*");
   });
 }
 

@@ -6,6 +6,7 @@ import {
   generateId,
   escHtml,
   postMessageToParent,
+  openBookmark,
 } from "./utils.js";
 
 import { searchNotes, searchTags, searchBookmarks } from "./search.js";
@@ -716,11 +717,7 @@ export function initKeyMaps(state, domRefs) {
     if (state.mode === "bookmark" && e.shiftKey && e.key === "Enter") {
       const url =
         domRefs.resultsEl.children[state.ui.selectedIndex].dataset.bookmarkurl;
-      console.log("bookmark url", url);
-      window.parent.postMessage(
-        { action: "new-tab-bookmark", bookmarkUrl: url },
-        "*",
-      );
+      openBookmark(url, true);
     }
 
     if (e.key === "Enter" && !e.shiftKey) {
@@ -743,10 +740,7 @@ export function initKeyMaps(state, domRefs) {
         const url =
           domRefs.resultsEl.children[state.ui.selectedIndex].dataset
             .bookmarkurl;
-        window.parent.postMessage(
-          { action: "go-to-bookmark", bookmarkUrl: url },
-          "*",
-        );
+        openBookmark(url, false);
       }
     }
 

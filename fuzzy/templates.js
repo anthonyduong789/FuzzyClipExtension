@@ -104,12 +104,12 @@ export function resultItemHTML(r, i, state, renderHandle) {
  */
 export function resultBookmarkHtml(bookmark) {
   return `
-  <li class="bookmarkContainer" data-bookmarkurl="${bookmark.url}">
+  <li class="bookmarkContainer" data-bookmarkurl="${escHtml(bookmark.url)}">
     <div class="top-half">
     ${highlight(bookmark.title, bookmark.positions)}
     </div>
     <div class="bot-half">
-    ${bookmark.url}
+    ${escHtml(bookmark.url)}
     </div>
   </li>
   `;

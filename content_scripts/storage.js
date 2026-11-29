@@ -40,24 +40,5 @@ async function loadAllData() {
 }
 
 
-
-/**
- * Requests the user's bookmarks from the background scipt
- * 
- * @returns {Promise<Bookmark[]>}
- * A promise that resolves to an array of bookmark nodes
- * @throws {Error} If the background scipt request fails
- */
-async function requestBookmarks() {
-  return new Promise((resolve, reject) => {
-    chrome.runtime.sendMessage({ action: "getBookMarks" }, (response) => {
-      if (chrome.runtime.lastError) {
-        reject(chrome.runtime.lastError);
-        return;
-      }
-      console.log("resolve", response.bookmarks)
-      resolve(response.bookmarks);
-      return true;
-    });
-  });
-}
+// Bookmarks are requested by the extension iframe (fuzzy/main.js), not by
+// the content script, so they are never held in the host page's process.

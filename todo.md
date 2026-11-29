@@ -258,6 +258,6 @@ When on stretchMode?
 - will not be able to be moved
 
 
-
+### Fuzzy
 
 

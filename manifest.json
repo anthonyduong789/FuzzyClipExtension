@@ -11,7 +11,6 @@
   "description": "browser note that allows your to easily copy and past things ans also search with a quick keymaps",
   "permissions": [
     "bookmarks",
-    "scripting",
     "storage",
     "clipboardWrite"
   ],
@@ -49,6 +48,6 @@
     }
   ],
   "content_security_policy": {
-    "extension_pages": "script-src 'self'; object-src 'self';"
+    "extension_pages": "script-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none';"
   }
 }

@@ -50,6 +50,21 @@ function setupEventListeners() {
   // ----------------------------------------------------------
 
   chrome.runtime.onMessage.addListener(handleRuntimeMessage);
+
+  // ----------------------------------------------------------
+  // Keep local settings in sync when the iframe saves them,
+  // so drag/resize saves don't overwrite newer settings.
+  // ----------------------------------------------------------
+
+  chrome.storage.onChanged.addListener(handleStorageChanged);
+}
+
+function handleStorageChanged(changes, areaName) {
+  if (areaName !== "sync" || !changes.personal_settings) return;
+  const next = changes.personal_settings.newValue;
+  if (next && typeof next === "object") {
+    personal_settings = { ...personal_settings, ...next };
+  }
 }
 
 // ============================================================
@@ -62,47 +77,24 @@ function setupEventListeners() {
 // listeners. They are now consolidated into one listener.
 // ============================================================
 
+// Exact origin of this extension, e.g. "chrome-extension://<id>".
+const EXTENSION_ORIGIN = new URL(chrome.runtime.getURL("")).origin;
+
 function handleWindowMessage(event) {
-  // Ignore messages that aren't from the extension.
-  if (!event.origin.startsWith("chrome-extension://")) {
-    return;
-  }
+  // Accept messages only from our own iframe. Checking the origin alone
+  // would also let other extensions' frames through.
+  if (event.origin !== EXTENSION_ORIGIN) return;
+  if (event.source !== iframe.contentWindow) return;
 
+  // These are UI-only signals. User data (notes, tags, bookmarks) is read and
+  // written by the iframe via chrome.storage and never passes through here.
   switch (event.data?.action) {
-    // --------------------------------------------------------
-    // Iframe is ready
-    // --------------------------------------------------------
-
-    case "iframeReady":
-      console.log("iframe ready sending data");
-      iframe.contentWindow.postMessage(
-        {
-          action: "initializeIframe",
-          notes,
-          personal_settings,
-          tags,
-          bookmarks,
-        },
-        "*",
-      );
-
-      break;
-
     // --------------------------------------------------------
     // Hide iframe
     // --------------------------------------------------------
 
     case "hide-iframe":
       wrapper.style.display = "none";
-      break;
-
-    // --------------------------------------------------------
-    // Update stored data
-    // --------------------------------------------------------
-
-    case "update-data":
-      storeData(event.data.key, event.data.data);
-
       break;
 
     // --------------------------------------------------------
@@ -120,18 +112,10 @@ function handleWindowMessage(event) {
 
       break;
 
-    // --------------------------------------------------------
-    // go to bookmark url
-    // --------------------------------------------------------
-    case "go-to-bookmark":
-      window.location.assign(event.data.bookmarkUrl);
-      break;
-    case "new-tab-bookmark":
-      window.open(event.data.bookmarkUrl, "_blank").focus();
-      break;
+    // Bookmark navigation is handled by the background worker
+    // (see openBookmark in fuzzy/utils.js), not here.
     case "toggleResizeMode":
       toggleBookmarkModeLayout()
-      console.log("toggleResizeMode")
       break;
 
     default:
@@ -181,9 +165,8 @@ function toggleBookmarkMode() {
     iframe.contentWindow.postMessage(
       {
         type: "SHOW_BOOKMARKMODE",
-        data: "world",
       },
-      "*",
+      EXTENSION_ORIGIN,
     );
   }
 }
@@ -201,9 +184,8 @@ function toggleIframe() {
     iframe.contentWindow.postMessage(
       {
         type: "TOGGLE_IFRAME",
-        data: "world",
       },
-      "*",
+      EXTENSION_ORIGIN,
     );
   } else {
     wrapper.style.display = "none";
@@ -241,7 +223,8 @@ function handleDocumentClick(event) {
 // ============================================================
 
 function handleRuntimeMessage(message, sender, sendResponse) {
-  if (message.type === "TOGGLE_PANEL") {
+  if (sender.id !== chrome.runtime.id) return;
+  if (message?.type === "TOGGLE_PANEL") {
     if (wrapper) {
       toggleIframe();
     }
