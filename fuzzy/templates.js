@@ -5,6 +5,7 @@
 
 /** @import { AppState, DomRefs, Bookmark } from "../type.js" */
 import { escHtml, highlight } from "./utils.js";
+import { renderMarkdown } from "./markdown.js";
 
 export const dropDownIconHTML = (action) =>
   `<button class="DropDownIcon" data-action="${action}"><svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></button>`;
@@ -92,7 +93,7 @@ export function resultItemHTML(r, i, state, renderHandle) {
       </div>
       <div class="itemContent">
         <textarea class="input-content"></textarea>
-        <p class="contentText" data-content="${escHtml(r.content)}">${escHtml(r.content)}</p>
+        <div class="contentText markdown" data-content="${escHtml(r.content)}">${renderMarkdown(r.content)}</div>
       </div>
       ${confirmEditBtnsHtml("confirmEditBtn", "cancelEditBtn")}
     </li>`;
