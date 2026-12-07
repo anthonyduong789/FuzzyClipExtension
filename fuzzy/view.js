@@ -77,7 +77,6 @@ export function updateSelectedNote(newIndex, domRefs, state) {
 
     // browser will scroll into view after the height has changed for item
     const handleTransitionEnd = (e) => {
-      console.log("handleTransitionEnd", e.propertyName);
       if (e.propertyName !== "height") return;
 
       newItem.scrollIntoView({

@@ -53,7 +53,7 @@ topBar.innerHTML = `
 
 const iframe = document.createElement("iframe");
 
-iframe.allow = "clipboard-read; clipboard-write";
+iframe.allow = "clipboard-write";
 
 
 
@@ -203,9 +203,6 @@ function makeHandle(
       const wrapperRect =
         wrapper.getBoundingClientRect();
 
-      console.log(
-        `starting wrapper pos ${wrapperRect.top} ${wrapper.left}`,
-      );
 
       startRight =
         window.innerWidth -
@@ -225,10 +222,6 @@ function makeHandle(
 
       wrapper.classList.add("active");
 
-      console.log(
-        "starting right position:",
-        startRight,
-      );
 
 
       // ------------------------------------------------------
@@ -257,12 +250,6 @@ function makeHandle(
               (event.clientY - startY),
             );
 
-          console.log(
-            "New height:",
-            newH,
-            "min height:",
-            MIN_H,
-          );
 
           wrapper.style.height =
             newH + "px";
@@ -307,15 +294,7 @@ function makeHandle(
         const rect =
           wrapper.getBoundingClientRect();
 
-        console.log(
-          "new left",
-          rect.left,
-        );
 
-        console.log(
-          "new top",
-          rect.top,
-        );
 
 
         personal_settings.height =
@@ -337,10 +316,6 @@ function makeHandle(
           rect.left;
 
 
-        console.log(
-          "storing personal_settings",
-          personal_settings,
-        );
 
 
         storeData(

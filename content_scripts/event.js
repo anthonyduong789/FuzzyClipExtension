@@ -60,7 +60,7 @@ function setupEventListeners() {
 }
 
 function handleStorageChanged(changes, areaName) {
-  if (areaName !== "sync" || !changes.personal_settings) return;
+  if (areaName !== "local" || !changes.personal_settings) return;
   const next = changes.personal_settings.newValue;
   if (next && typeof next === "object") {
     personal_settings = { ...personal_settings, ...next };
@@ -102,8 +102,6 @@ function handleWindowMessage(event) {
     // --------------------------------------------------------
 
     case "minmal-ui":
-      console.log("minmal-ui");
-
       if (topBar.style.opacity == 0) {
         topBar.style.opacity = 1;
       } else {
@@ -112,7 +110,7 @@ function handleWindowMessage(event) {
 
       break;
 
-    // Bookmark navigation is handled by the background worker
+    // Bookmark navigation is done by the iframe itself via chrome.tabs
     // (see openBookmark in fuzzy/utils.js), not here.
     case "toggleResizeMode":
       toggleBookmarkModeLayout();
@@ -274,8 +272,6 @@ function toggleBookmarkModeLayout(bookmarkModeOn) {
   //   resizeBottomBar.style.cursor = '';
   //   resizeLeftBottomBar.style.cursor = '';
   // }
-
-  console.log(resizeModeOn);
 }
 
 //

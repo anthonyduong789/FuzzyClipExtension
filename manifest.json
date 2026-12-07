@@ -1,25 +1,36 @@
 {
-  "name": "Fuzzy Note Copy",
-  "version": "0.0.0.1",
+  "name": "FuzzyClip",
+  "version": "1.0.0",
   "manifest_version": 3,
+  "description": "Save snippets, fuzzy-search them and your bookmarks, and copy to the clipboard, all from a keyboard shortcut.",
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
   "background": {
     "service_worker": "background.js"
   },
   "action": {
-    "default_title": "Toggle FuzzyClip"
+    "default_title": "Toggle FuzzyClip",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png"
+    }
   },
-  "description": "browser note that allows your to easily copy and past things ans also search with a quick keymaps",
   "permissions": [
+    "activeTab",
     "bookmarks",
-    "storage",
-    "clipboardWrite"
+    "clipboardWrite",
+    "scripting",
+    "storage"
   ],
   "web_accessible_resources": [
     {
       "resources": [
-        "fuzzy.html",
-        "fuzzy.css",
-        "styles/styles.css"
+        "fuzzy.html"
       ],
       "matches": [
         "<all_urls>"

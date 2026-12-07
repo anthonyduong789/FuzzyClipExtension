@@ -164,6 +164,67 @@
   background: #f4f1eb;
 }
 
+/* Let the header shrink instead of overflowing the panel. */
+.ff-buttons > * {
+  min-width: 0;
+}
+
+.ff-actions,
+.ff-actions > * {
+  flex-shrink: 0;
+}
+
+/* ------------------------------------------------------------
+   Responsive header: collapse in stages as the panel narrows
+   (the iframe viewport width equals the panel width).
+   ------------------------------------------------------------ */
+
+/* 1. Drop the title text */
+@media (max-width: 600px) {
+  .ff-title-group {
+    display: none;
+  }
+}
+
+/* 2. Icon-only pill buttons (labels remain as tooltips) */
+@media (max-width: 520px) {
+  .ff-buttons {
+    padding: 4px 8px;
+  }
+
+  .ff-left {
+    display: none;
+  }
+
+  .ff-pill-btn .btn-label {
+    display: none;
+  }
+
+  .ff-pill-btn {
+    padding: 0 8px;
+  }
+}
+
+/* 3. Very narrow: wrap onto extra rows instead of cropping */
+@media (max-width: 360px) {
+  .ff-buttons {
+    height: auto;
+    flex-wrap: wrap;
+  }
+
+  .ff-actions {
+    flex-shrink: 1;
+    width: 100%;
+  }
+
+  .ff-actions,
+  .ff-actions > #leftButtonContainer {
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    row-gap: 4px;
+  }
+}
+
 .ff-pill-btn {
   display: flex;
   align-items: center;

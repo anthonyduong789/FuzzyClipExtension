@@ -25,31 +25,20 @@ function applyPersonalSettings() {
 
   if (
     personal_settings.height !== undefined &&
-    personal_settings.width !== undefined && !personal_settings.start_on_bookmarkmode
+    personal_settings.width !== undefined &&
+    !personal_settings.start_on_bookmarkmode
   ) {
-    console.log("wrapper style height before clamp", wrapper.style.height);
-
-    console.log("wrapper style width before clamp", wrapper.style.width);
-
     wrapper.style.height = `${clampHeight(personal_settings.height)}px`;
 
     wrapper.style.width = `${clampWidth(personal_settings.width)}px`;
 
-    console.log("wrapper style height after clamp", wrapper.style.height);
-
-    console.log("wrapper style width after clamp", wrapper.style.width);
+    // if on bookmarkMode on true when starting we will have everything expanded
   } else if (personal_settings.start_on_bookmarkmode) {
-    toggleBookmarkModeLayout(true)
-
-    console.log('applying bookmarkmode height and weight')
+    toggleBookmarkModeLayout(true);
   } else {
     wrapper.style.height = `${clampHeight(700)}px`;
 
     wrapper.style.width = `${clampWidth(500)}px`;
-
-    console.log(
-      "No height or width setting found, defaulting to 700px x 500px",
-    );
   }
 
   // ----------------------------------------------------------
@@ -58,20 +47,15 @@ function applyPersonalSettings() {
 
   if (
     personal_settings.top !== undefined &&
-    personal_settings.left !== undefined && !personal_settings.start_on_bookmarkmode
+    personal_settings.left !== undefined &&
+    !personal_settings.start_on_bookmarkmode
   ) {
-
     setWrapperPosition(personal_settings.left, personal_settings.top);
-
   } else if (personal_settings.start_on_bookmarkmode) {
-    wrapper.style.top = '0px';
-    wrapper.style.left = `${window.innerWidth * .1}px`;
-
-  }
-  else {
+    wrapper.style.top = "0px";
+    wrapper.style.left = `${window.innerWidth * 0.1}px`;
+  } else {
     setWrapperPosition(5, 5);
-
-    console.log("No top or left setting found, defaulting to 5px");
   }
 }
 
@@ -92,8 +76,6 @@ function clampPosition(left, top) {
 
   const maxTop = Math.max(2, window.innerHeight - personal_settings.height - 2);
 
-  console.log("Max left:", maxLeft, "Max top:", maxTop);
-
   return {
     left: Math.min(Math.max(0, left), maxLeft),
 
@@ -111,8 +93,6 @@ function setWrapperPosition(left, top) {
   wrapper.style.left = `${pos.left}px`;
 
   wrapper.style.top = `${pos.top}px`;
-
-  console.log(wrapper.style.left, wrapper.style.top);
 }
 
 // ------------------------------------------------------------

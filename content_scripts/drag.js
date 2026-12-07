@@ -6,10 +6,6 @@ function makeDraggable(event) {
     const rect =
         wrapper.getBoundingClientRect();
 
-    console.log(
-        "Wrapper rect:",
-        rect,
-    );
 
     offsetX =
         event.clientX - rect.left;
@@ -34,11 +30,6 @@ function makeDraggable(event) {
     topBar.style.cursor = "grabbing";
 
 
-    console.log(
-        "Mouse down on top bar, starting drag with offsets:",
-        offsetX,
-        offsetY,
-    );
 
 
     // ----------------------------------------------------------

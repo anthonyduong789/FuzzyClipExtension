@@ -62,6 +62,13 @@ function initializeIframe() {
   wrapper.appendChild(iframe);
 
   document.body.appendChild(wrapper);
+
+  // Set by background.js when it injects this script because the toolbar
+  // icon was clicked on a tab that didn't have it yet.
+  if (window.__fuzzyOpenOnInit) {
+    window.__fuzzyOpenOnInit = false;
+    toggleIframe();
+  }
 }
 
 // ============================================================

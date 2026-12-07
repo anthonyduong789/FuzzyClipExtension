@@ -76,49 +76,72 @@ export function triggerRender(state, domRefs) {
  * @param {DomRefs} domRefs
  * @returns {void} The new offset X
  */
-export function initSearch(state, domRefs) {
-  domRefs.input.addEventListener(
-    "input",
-    debounce(
-      (e) => {
+export function initKeyboardInputs(state, domRefs) {
+  const input = domRefs.input;
 
-        if (e.target.value[0] === "?") {
-          showHotKeys(domRefs);
-          e.target.value = ''
-
-        }
-
-        if (state.mode == "default" || state.mode == "deleteNotes") {
-          if (e.target.value === "?") return;
-          if (e.target.value[0] === "/") {
-            state.ui.selectedTagIndex = 0;
-            state.ui.tagSelectOn = true;
-            domRefs.tagDropDown.classList.add("active");
-            displayTags(
-              searchTags(
-                e.target.value.slice(1),
-                state.tags,
-                state.ui.currentAlgo,
-              ),
-              state,
-              domRefs,
-            );
-          } else {
-            domRefs.tagDropDown.classList.remove("active");
-            state.ui.tagSelectOn = false;
-            displayTags([], state, domRefs);
-            state.ui.selectedIndex = 0;
-            triggerRender(state, domRefs);
-          }
-        } else if (state.mode == "bookmark") {
+  const handleSearchInput = debounce(
+    () => {
+      if (state.mode == "default" || state.mode == "deleteNotes") {
+        if (input.value[0] === "/") {
+          state.ui.selectedTagIndex = 0;
+          state.ui.tagSelectOn = true;
+          domRefs.tagDropDown.classList.add("active");
+          displayTags(
+            searchTags(input.value.slice(1), state.tags, state.ui.currentAlgo),
+            state,
+            domRefs,
+          );
+        } else {
+          domRefs.tagDropDown.classList.remove("active");
+          state.ui.tagSelectOn = false;
+          displayTags([], state, domRefs);
           state.ui.selectedIndex = 0;
           triggerRender(state, domRefs);
         }
-      },
-      10,
-      state,
-    ),
+      } else if (state.mode == "bookmark") {
+        state.ui.selectedIndex = 0;
+        triggerRender(state, domRefs);
+      }
+    },
+    10,
+    state,
   );
+
+  // Typing anywhere (outside another editable field) goes to the search input.
+  // Focusing during keydown makes the browser insert the key into the input,
+  // which then fires the "input" event handled below.
+  window.addEventListener("keydown", (e) => {
+    if (e.ctrlKey || e.metaKey || e.altKey || e.isComposing) return;
+
+    // "?" always opens the hotkeys, whether the search input is focused or not.
+    if (e.key === "?") {
+      e.preventDefault();
+      showHotKeys(domRefs);
+      return;
+    }
+
+    if (e.target === input) return;
+
+    // Leave keystrokes alone in other text fields (add-note, tag, settings).
+    const t = e.target;
+    if (
+      t instanceof HTMLElement &&
+      (t.isContentEditable || t.closest("input, textarea, select"))
+    ) {
+      return;
+    }
+
+    const isPrintable = e.key.length === 1;
+    if (!isPrintable && e.key !== "Backspace" && e.key !== "Delete") return;
+
+    input.focus();
+  });
+
+  // All search-input changes (typing, paste, delete, IME) bubble up to window.
+  window.addEventListener("input", (e) => {
+    if (e.target !== input) return;
+    handleSearchInput();
+  });
 }
 
 /**
@@ -205,9 +228,9 @@ function showTagPopover(triggerEl, currentIndex, state, domRefs) {
 
   let availableTags = state.tags.length
     ? state.tags
-      .map((tag) => {
-        if (!state.notes[currentIndex].tags.includes(tag)) {
-          return `
+        .map((tag) => {
+          if (!state.notes[currentIndex].tags.includes(tag)) {
+            return `
       <div class="add-tag-row" data-tag="${escHtml(tag)}">
         <span class="add-tag-label">${escHtml(tag)}</span>
         <button class="" aria-label="Add tag ${escHtml(tag)}">
@@ -215,11 +238,11 @@ function showTagPopover(triggerEl, currentIndex, state, domRefs) {
         </button>
       </div>
       `;
-        } else {
-          return "";
-        }
-      })
-      .join("")
+          } else {
+            return "";
+          }
+        })
+        .join("")
     : `<div class="add-tag-empty">No tags yet</div>`;
 
   if (availableTags == "") {
@@ -295,7 +318,6 @@ export function attachItemListeners(state, domRefs) {
   domRefs.resultsEl.addEventListener(
     "click",
     (e) => {
-      console.log(e.target);
       /** @type {HTMLElement}*/
       const itemContainer = e.target.closest(".itemContainer");
       if (!itemContainer) return;
@@ -313,7 +335,6 @@ export function attachItemListeners(state, domRefs) {
       const inputKey = itemContainer.querySelector(".input-key");
       const inputContent = itemContainer.querySelector(".input-content");
 
-      console.log(index);
       // Read the action directly from the attribute!
       if (!itemContainer.classList.contains("selected")) {
         if (button?.dataset?.action != "dropDown") {
@@ -321,14 +342,13 @@ export function attachItemListeners(state, domRefs) {
         }
       }
 
-      console.log(button, "new button");
       if (!button) return;
       const action = button.dataset.action;
       switch (action) {
         case "copyContent":
           navigator.clipboard
             .writeText(contentText.dataset.content)
-            .then(() => { })
+            .then(() => {})
             .catch((err) => {
               console.error("Error copying to clipboard: ", err);
             });
@@ -348,7 +368,6 @@ export function attachItemListeners(state, domRefs) {
           button.style.borderColor = "var(--color-border-danger)";
           break;
         case "confirmDeleteNote":
-          console.log("confirmDeleteNote");
           state.notes.splice(rawIndex, 1);
           storageManager("update-data", "notes", state.notes);
           triggerRender(state, domRefs);
@@ -359,7 +378,6 @@ export function attachItemListeners(state, domRefs) {
           break;
         case "dropDown":
           itemContainer.classList.toggle("open");
-          console.log("dropDown", itemContainer);
           break;
         case "startEditModeItem":
           inputKey.value = resultText.dataset.title;
@@ -600,7 +618,6 @@ export function initSettingsEvents(state, domRefs) {
       state.newSettings.start_on_bookmarkmode = false;
     }
     domRefs.saveSettingsButton.style.display = "block";
-    console.log(state.newSettings);
   });
 
   saveSettings(state, domRefs);
@@ -614,13 +631,8 @@ export function initSettingsEvents(state, domRefs) {
  */
 export function initKeyMaps(state, domRefs) {
   document.addEventListener("keydown", (e) => {
-    if (e.key === "?") {
-      showHotKeys();
-    }
-
     if (e.ctrlKey && e.key === "m") {
       if (domRefs.defaultOverlayContainer.classList.contains("hidden")) {
-        console.log("skip toggling ctrl + m");
         e.preventDefault();
         return;
       }
@@ -642,11 +654,6 @@ export function initKeyMaps(state, domRefs) {
         let newIndex = Math.min(
           state.ui.selectedTagIndex + 1,
           domRefs.tagDropDown.children.length - 1,
-        );
-        console.log("new tag Index", newIndex);
-        console.log(
-          "tagDropDown children",
-          domRefs.tagDropDown.children.length,
         );
         domRefs.tagDropDown.children[
           state.ui.selectedTagIndex
@@ -690,7 +697,7 @@ export function initKeyMaps(state, domRefs) {
       if (!content) return;
       navigator.clipboard
         .writeText(content)
-        .then(() => { })
+        .then(() => {})
         .catch((err) => {
           console.error("Error copying to clipboard: ", err);
         });
@@ -763,7 +770,6 @@ export function initKeyMaps(state, domRefs) {
     }
 
     if (e.ctrlKey && e.key === "x" && state.ui.addBox) {
-      console.log("prevent default");
       e.preventDefault();
       if (state.ui.addBox) {
         state.ui.addBox.remove();
@@ -789,7 +795,6 @@ export function initKeyMaps(state, domRefs) {
  * @returns {void} The new offset X
  */
 function handleConfirmAddTag(e, state, domRefs) {
-  console.log(domRefs.addTagInput.value);
   const newTag = domRefs.addTagInput.value;
 
   if (newTag.includes(" ") || newTag.includes("/") || newTag.length == 0) {
@@ -964,7 +969,6 @@ export function switchUIBtn(state, domRefs) {
       domRefs.defaultOverlayContainer.classList.contains("hidden") ||
       state.mode == "deleteNotes"
     ) {
-      console.log("skip");
       e.preventDefault();
       return;
     }
@@ -1207,7 +1211,6 @@ export function drag(state, domRefs) {
   domRefs.resultsEl.addEventListener("pointerdown", (e) => {
     const handle = e.target.closest(".handleItemContainer");
     if (!handle) return;
-    console.log(handle);
     e.preventDefault();
     const itemContainer = e.target.closest(".itemContainer");
     const itemAndTagBox = e.target.closest(".itemAndTagBox");
@@ -1216,8 +1219,6 @@ export function drag(state, domRefs) {
     state.drag.dragEl = itemContainer;
     state.drag.dragId = itemContainer.dataset.rawIndex;
 
-    console.log(itemContainer.dataset.rawIndex);
-    console.log(state.drag.dragId);
     state.drag.offsetX = e.clientX - rect.left;
     state.drag.offsetY = e.clientY - rect.top;
 
@@ -1294,7 +1295,6 @@ function handlePointerUp(e, state, domRefs) {
       : targetIndex
     : state.notes.length;
 
-  console.log("from", fromIndex, "insertAT", insertAT);
   state.notes.splice(insertAT, 0, moved);
   state.drag.dragEl = null;
   state.drag.dragId = null;
@@ -1346,7 +1346,6 @@ function updateDropLine(clientY, state, domRefs) {
 
   if (cards.length === 0) {
     getIndicator(state, domRefs).style.display = "none";
-    console.log("card Length is 0");
     return;
   }
 
@@ -1449,7 +1448,6 @@ function startAutoScroll(state, domRefs) {
 function stopAutoScroll(state, domRefs) {
   cancelAnimationFrame(state.drag.autoScrollRaf);
   state.drag.autoScrollRaf = null;
-  console.log("stopAutoScroll");
 }
 
 /*
@@ -1488,7 +1486,6 @@ function toggleBookmarkEventListener(state, domRefs) {
  */
 function toggleResizeButton(state, domRefs) {
   domRefs.resizeButton.addEventListener("click", (e) => {
-    console.log("toggleResizeButton");
     if (domRefs.resizeButton.classList.contains("expandMode")) {
       domRefs.resizeButton.classList.remove("expandMode");
       domRefs.resizeButton.classList.add("resizeMode");

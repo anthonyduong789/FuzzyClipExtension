@@ -35,9 +35,11 @@ export function debounce(fn, ms, state) {
 // host website, and its scripts receive every message posted to it.
 export function storageManager(action, key, data) {
   if (action === "update-data") {
-    chrome.storage.sync
+    // local, not sync: sync caps each key at 8 KB, which the notes array
+    // outgrows quickly.
+    chrome.storage.local
       .set({ [key]: data })
-      .catch((err) => console.error("Failed to save", key, err));
+      .catch((err) => console.error("FuzzyClip: failed to save", key, err));
   }
 }
 

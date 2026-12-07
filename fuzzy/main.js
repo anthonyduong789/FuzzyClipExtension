@@ -1,7 +1,7 @@
 // main.js
 import { createInitialState } from "./state.js";
 import {
-  initSearch,
+  initKeyboardInputs,
   initDeleteMode,
   attachItemListeners,
   initSettings,
@@ -54,11 +54,30 @@ function getDomRefs() {
   };
 }
 
+const STORED_KEYS = ["notes", "tags", "personal_settings"];
+
+// Reads from chrome.storage.local. If nothing is there yet (first run after
+// updating from a version that used chrome.storage.sync), falls back to sync
+// and copies the data into local so it isn't lost.
+async function loadStoredData() {
+  try {
+    const local = await chrome.storage.local.get(STORED_KEYS);
+    if (STORED_KEYS.some((k) => local[k] !== undefined)) return local;
+
+    const legacy = await chrome.storage.sync.get(STORED_KEYS);
+    if (STORED_KEYS.some((k) => legacy[k] !== undefined)) {
+      await chrome.storage.local.set(legacy);
+    }
+    return legacy;
+  } catch (err) {
+    console.error("FuzzyClip: failed to load data", err);
+    return {};
+  }
+}
+
 function initializeApp() {
-  console.log("initializeApp");
   const domRefs = getDomRefs();
   let state = createInitialState(); // fallback initialization
-  console.log(state);
 
   // Only UI signals (focus / mode switch) arrive via postMessage. They carry
   // no data, and only the embedding window may send them. The host page shares
@@ -81,7 +100,7 @@ function initializeApp() {
   // never from postMessage, so the host page can neither read nor forge it.
   window.addEventListener("DOMContentLoaded", async () => {
     const [stored, bookmarks] = await Promise.all([
-      chrome.storage.sync.get(null).catch(() => ({})),
+      loadStoredData(),
       chrome.runtime
         .sendMessage({ action: "getBookMarks" })
         .then((res) => res?.bookmarks ?? [])
@@ -100,7 +119,7 @@ function initializeApp() {
       }
 
       // Initialize App Events & Features
-      initSearch(state, domRefs);
+      initKeyboardInputs(state, domRefs);
       initDeleteMode(state, domRefs);
       initSettings(state, domRefs);
       initEventListeners(state, domRefs);
@@ -115,6 +134,11 @@ function initializeApp() {
 
       if (state.settings.start_on_bookmarkmode) {
         toggleBookmarkMode(state, domRefs, "bookmark");
+        // if bookmarkMode is true on startup will be start expanded
+        if (domRefs.resizeButton.classList.contains("expandMode")) {
+          domRefs.resizeButton.classList.remove("expandMode");
+          domRefs.resizeButton.classList.add("resizeMode");
+        }
       } else triggerRender(state, domRefs);
     }
   });
