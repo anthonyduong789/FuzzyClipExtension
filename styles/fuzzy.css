@@ -165,12 +165,12 @@
 }
 
 /* Let the header shrink instead of overflowing the panel. */
-.ff-buttons > * {
+.ff-buttons>* {
   min-width: 0;
 }
 
 .ff-actions,
-.ff-actions > * {
+.ff-actions>* {
   flex-shrink: 0;
 }
 
@@ -180,14 +180,14 @@
    ------------------------------------------------------------ */
 
 /* 1. Drop the title text */
-@media (max-width: 600px) {
+@media (max-width: 632px) {
   .ff-title-group {
     display: none;
   }
 }
 
 /* 2. Icon-only pill buttons (labels remain as tooltips) */
-@media (max-width: 520px) {
+@media (max-width: 525px) {
   .ff-buttons {
     padding: 4px 8px;
   }
@@ -218,7 +218,7 @@
   }
 
   .ff-actions,
-  .ff-actions > #leftButtonContainer {
+  .ff-actions>#leftButtonContainer {
     flex-wrap: wrap;
     justify-content: flex-end;
     row-gap: 4px;
@@ -1296,10 +1296,8 @@
 }
 
 .ff-container.minmal .ff-overlay {
-  /* height: auto; */
   height: min-content;
-  max-height: calc(100% - 4px);
-  max-height: calc(100% - 46.5px);
+  max-height: 100%;
 }
 
 .ff-container.minmal #results {

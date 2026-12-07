@@ -137,6 +137,9 @@ function handleKeydown(event) {
     // toggleBookmarkModeLayout(true);
     toggleBookmarkMode();
   }
+  if (event.key === "Escape" && wrapper.style.display !== "none") {
+    wrapper.style.display = "none";
+  }
 }
 
 // ============================================================
@@ -173,7 +176,7 @@ function toggleBookmarkMode() {
 // TOGGLE IFRAME
 // ============================================================
 
-function toggleIframe() {
+function toggleIframe(displayIFrame) {
   if (wrapper.style.display == "none") {
     wrapper.style.display = "flex";
 

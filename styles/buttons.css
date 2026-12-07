@@ -15,3 +15,8 @@
 #resizeButton.resizeMode .resizeBtn {
     display: block;
 }
+
+#addNotesButton svg {
+    stroke: var(--color-text-secondary);
+    transition: stroke 0.15s
+}
