@@ -26,6 +26,51 @@
   opacity: 0.7;
 }
 
+/* Bottom-left resize corner: the inline clip-path in dom.js cuts this
+   box into an L, so painting the box itself draws a corner bracket. */
+.handle-se {
+  background: #8a8478;
+  border-radius: 0 0 0 10px;
+  opacity: 0.45;
+  transition: opacity 0.15s, background-color 0.15s;
+}
+
+.h-sw {
+  /* bottom: -6px;
+  left: -6px; */
+  bottom: 0px;
+  left: 0px;
+  width: 24px;
+  height: 24px;
+  cursor: nesw-resize;
+
+  background-color: #ece8e0;
+}
+
+.h-sw::after {
+  content: "";
+  position: absolute;
+  /* left: 7px;
+  bottom: 7px; */
+  left: 0px;
+  bottom: 0px;
+  width: 12px;
+  height: 12px;
+  width: 15px;
+  height: 15px;
+  pointer-events: none;
+  background: linear-gradient(45deg, transparent 0 30%, #8a8478 30% 38%, transparent 38% 50%, #8a8478 50% 58%, transparent 58%);
+}
+
+.handle-se:hover {
+  background: #141312;
+  opacity: 0.85;
+}
+
+.handle-se:active {
+  opacity: 1;
+}
+
 .wrapper_bookmarkMode {
   height: 100%;
   width: calc(80% - 70px);

@@ -19,7 +19,6 @@ wrapper.style.cssText = `
 
 wrapper.classList.add("wrapper");
 
-
 // ------------------------------------------------------------
 // Top Bar
 // ------------------------------------------------------------
@@ -46,7 +45,6 @@ topBar.innerHTML = `
   "></div>
 `;
 
-
 // ------------------------------------------------------------
 // Iframe
 // ------------------------------------------------------------
@@ -55,15 +53,11 @@ const iframe = document.createElement("iframe");
 
 iframe.allow = "clipboard-write";
 
-
-
-
 // ----------------------------------------------------------
 // Resize left
 // ----------------------------------------------------------
 
-const resizeLeftBar =
-  document.createElement("div");
+const resizeLeftBar = document.createElement("div");
 
 resizeLeftBar.style.cssText = `
     position: absolute;
@@ -79,13 +73,11 @@ resizeLeftBar.classList.add("handle-e");
 
 wrapper.appendChild(resizeLeftBar);
 
-
 // ----------------------------------------------------------
 // Resize bottom
 // ----------------------------------------------------------
 
-const resizeBottomBar =
-  document.createElement("div");
+const resizeBottomBar = document.createElement("div");
 
 resizeBottomBar.style.cssText = `
     position: absolute;
@@ -101,262 +93,168 @@ resizeBottomBar.classList.add("handle-s");
 
 wrapper.appendChild(resizeBottomBar);
 
-
 // ----------------------------------------------------------
 // Resize bottom-left corner
 // ----------------------------------------------------------
 
-const resizeLeftBottomBar =
-  document.createElement("div");
+const resizeLeftBottomBar = document.createElement("div");
 
+// Size, position and look come from the .h-sw class in content.css.
+// Don't add clip-path here: it would clip the ::after grip.
 resizeLeftBottomBar.style.cssText = `
     position: absolute;
-    bottom: -2px;
-    left: -2px;
-    width: 25px;
-    height: 25px;
     cursor: nesw-resize;
-    /* border-radius: 10px; */
-    clip-path: polygon(
-      25% 0,
-      25% 75%,
-      100% 75%,
-      100% 100%,
-      0 100%,
-      0 0
-    );
   `;
 
-resizeLeftBottomBar.classList.add("handle-se");
+// resizeLeftBottomBar.classList.add("handle-se");
+resizeLeftBottomBar.classList.add("h-sw");
 
 wrapper.appendChild(resizeLeftBottomBar);
-
 
 // ----------------------------------------------------------
 // Attach resize behavior
 // ----------------------------------------------------------
 
-makeHandle(
-  resizeLeftBar,
-  true,
-  false,
-);
+makeHandle(resizeLeftBar, true, false);
 
-makeHandle(
-  resizeBottomBar,
-  false,
-  true,
-);
+makeHandle(resizeBottomBar, false, true);
 
-makeHandle(
-  resizeLeftBottomBar,
-  true,
-  true,
-);
-
+makeHandle(resizeLeftBottomBar, true, true);
 
 // ============================================================
 // RESIZING
 // ============================================================
 
-function makeHandle(
-  element,
-  resizeW,
-  resizeH,
-) {
+function makeHandle(element, resizeW, resizeH) {
   // This listener is permanent.
   //
   // The pointermove and pointerup listeners created inside
   // this handler are temporary and removed when resizing ends.
 
-  element.addEventListener(
-    "pointerdown",
-    function handleResizeStart(event) {
-      if (!resizeModeOn) {
-        return
-      }
-      event.preventDefault();
+  element.addEventListener("pointerdown", function handleResizeStart(event) {
+    if (!resizeModeOn) {
+      return;
+    }
+    event.preventDefault();
 
-      element.setPointerCapture(
-        event.pointerId,
-      );
+    element.setPointerCapture(event.pointerId);
 
+    // ------------------------------------------------------
+    // Starting values
+    // ------------------------------------------------------
 
-      // ------------------------------------------------------
-      // Starting values
-      // ------------------------------------------------------
+    const startX = event.clientX;
+    const startY = event.clientY;
 
-      const startX = event.clientX;
-      const startY = event.clientY;
+    const startW = wrapper.offsetWidth;
 
-      const startW =
-        wrapper.offsetWidth;
+    const startH = wrapper.offsetHeight;
 
-      const startH =
-        wrapper.offsetHeight;
+    // ------------------------------------------------------
+    // Position
+    // ------------------------------------------------------
 
+    const wrapperRect = wrapper.getBoundingClientRect();
 
-      // ------------------------------------------------------
-      // Position
-      // ------------------------------------------------------
+    startRight = window.innerWidth - wrapper.getBoundingClientRect().right;
 
-      const wrapperRect =
-        wrapper.getBoundingClientRect();
+    wrapper.style.right = startRight + "px";
 
+    wrapper.style.left = "unset";
 
-      startRight =
-        window.innerWidth -
-        wrapper.getBoundingClientRect().right;
+    // ------------------------------------------------------
+    // Visual state
+    // ------------------------------------------------------
 
-      wrapper.style.right =
-        startRight + "px";
+    wrapper.style.willChange = "width";
 
-      wrapper.style.left = "unset";
+    wrapper.classList.add("active");
 
+    // ------------------------------------------------------
+    // Temporary pointer move
+    // ------------------------------------------------------
 
-      // ------------------------------------------------------
-      // Visual state
-      // ------------------------------------------------------
+    function onMove(event) {
+      if (resizeW) {
+        const newW = clampWidth(startW + (startX - event.clientX));
 
-      wrapper.style.willChange = "width";
+        wrapper.style.width = newW + "px";
 
-      wrapper.classList.add("active");
-
-
-
-      // ------------------------------------------------------
-      // Temporary pointer move
-      // ------------------------------------------------------
-
-      function onMove(event) {
-        if (resizeW) {
-          const newW =
-            clampWidth(
-              startW +
-              (startX - event.clientX),
-            );
-
-          wrapper.style.width =
-            newW + "px";
-
-          wrapper.style.right =
-            startRight + "px";
-        }
-
-        if (resizeH) {
-          const newH =
-            clampHeight(
-              startH +
-              (event.clientY - startY),
-            );
-
-
-          wrapper.style.height =
-            newH + "px";
-        }
+        wrapper.style.right = startRight + "px";
       }
 
+      if (resizeH) {
+        const newH = clampHeight(startH + (event.clientY - startY));
 
-      // ------------------------------------------------------
-      // Resize complete
-      // ------------------------------------------------------
-
-      function onUp() {
-        // Remove temporary listeners first.
-        //
-        // This makes sure repeated resizing doesn't leave
-        // old pointermove/pointerup handlers behind.
-
-        element.removeEventListener(
-          "pointermove",
-          onMove,
-        );
-
-        element.removeEventListener(
-          "pointerup",
-          onUp,
-        );
-
-
-        // ----------------------------------------------------
-        // Restore visual state
-        // ----------------------------------------------------
-
-        wrapper.style.willChange = "auto";
-
-        wrapper.classList.remove("active");
-
-
-        // ----------------------------------------------------
-        // Save new dimensions
-        // ----------------------------------------------------
-
-        const rect =
-          wrapper.getBoundingClientRect();
-
-
-
-
-        personal_settings.height =
-          Number(
-            String(wrapper.style.height)
-              .replace(/[^\d.-]/g, ""),
-          );
-
-        personal_settings.width =
-          Number(
-            String(wrapper.style.width)
-              .replace(/[^\d.-]/g, ""),
-          );
-
-        personal_settings.top =
-          rect.top;
-
-        personal_settings.left =
-          rect.left;
-
-
-
-
-        storeData(
-          "personal_settings",
-          personal_settings,
-        );
+        wrapper.style.height = newH + "px";
       }
+    }
 
+    // ------------------------------------------------------
+    // Resize complete
+    // ------------------------------------------------------
 
-      // ------------------------------------------------------
-      // Register temporary resize listeners
-      // ------------------------------------------------------
+    function onUp() {
+      // Remove temporary listeners first.
+      //
+      // This makes sure repeated resizing doesn't leave
+      // old pointermove/pointerup handlers behind.
 
-      element.addEventListener(
-        "pointermove",
-        onMove,
+      element.removeEventListener("pointermove", onMove);
+
+      element.removeEventListener("pointerup", onUp);
+
+      // ----------------------------------------------------
+      // Restore visual state
+      // ----------------------------------------------------
+
+      wrapper.style.willChange = "auto";
+
+      wrapper.classList.remove("active");
+
+      // ----------------------------------------------------
+      // Save new dimensions
+      // ----------------------------------------------------
+
+      const rect = wrapper.getBoundingClientRect();
+
+      personal_settings.height = Number(
+        String(wrapper.style.height).replace(/[^\d.-]/g, ""),
       );
 
-      element.addEventListener(
-        "pointerup",
-        onUp,
+      personal_settings.width = Number(
+        String(wrapper.style.width).replace(/[^\d.-]/g, ""),
       );
-    },
-  );
+
+      personal_settings.top = rect.top;
+
+      personal_settings.left = rect.left;
+
+      storeData("personal_settings", personal_settings);
+    }
+
+    // ------------------------------------------------------
+    // Register temporary resize listeners
+    // ------------------------------------------------------
+
+    element.addEventListener("pointermove", onMove);
+
+    element.addEventListener("pointerup", onUp);
+  });
 }
 
-
 // ============================================================
-// toggle on and off pointer for resizing / mode 
+// toggle on and off pointer for resizing / mode
 // ============================================================
 
 function enablePointersForHandles(resizeModeOn) {
   if (enabled) {
-    resizeLeftBar.style.cursor = 'ew-resize';
-    resizeBottomBar.style.cursor = 'ns-resize';
-    resizeLeftBottomBar.style.cursor = 'nesw-resize';
-  }
-  else {
-    resizeLeftBar.style.cursor = 'default';
-    resizeBottomBar.style.cursor = 'default';
-    resizeLeftBottomBar.style.cursor = 'default';
+    resizeLeftBar.style.cursor = "ew-resize";
+    resizeBottomBar.style.cursor = "ns-resize";
+    resizeLeftBottomBar.style.cursor = "nesw-resize";
+  } else {
+    resizeLeftBar.style.cursor = "default";
+    resizeBottomBar.style.cursor = "default";
+    resizeLeftBottomBar.style.cursor = "default";
   }
 }
-
