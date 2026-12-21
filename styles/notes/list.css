@@ -1,0 +1,233 @@
+/* Note rows in #results: the row, title text, expand/collapse body, drag
+   handle + drag ghost, the "add note" form and the edit inputs. */
+
+.handle {
+  color: var(--color-text-tertiary);
+  font-size: 15px;
+  flex-shrink: 0;
+  letter-spacing: -2px;
+  cursor: grab;
+  padding: 5px 10px 5px 5px;
+}
+
+.drag-ghost-el {
+  position: fixed;
+  pointer-events: none;
+  z-index: 9999;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.548);
+  background: #f4f1eb;
+  cursor: grabbing;
+  will-change: transform;
+  transition: transform 0.6s linear(0, 0.08, 0.52, 1.1, 0.98, 1);
+}
+
+/* add note section */
+.item-add-key {
+  width: 100%;
+  font-size: 12.5px;
+  font-weight: 500;
+  font-family: "IBM Plex Mono", monospace;
+  background: #f4f1eb;
+  border-radius: 6px;
+  border: 1.5px solid #e2ddd6;
+  padding: 0px 5px;
+}
+
+.item-add-key:focus-within {
+  outline: 1.5px solid #b9b4ad;
+}
+
+.item-add-value {
+  width: 100%;
+  font-size: 12.5px;
+  font-weight: 500;
+  font-family: "IBM Plex Mono", monospace;
+  border-color: #faf9f7;
+  background: #fff;
+  border-radius: 6px;
+}
+
+/* add note section END */
+.item {
+  flex: 2;
+  border-radius: 3px;
+  padding: 0px 0px 0px 5px;
+  cursor: pointer;
+  display: flex;
+  color: #1a1a1a;
+  align-items: center;
+  /* border-left: 4px solid #f4f1eb; */
+}
+
+.item:hover {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.itemContainer {
+  background: #f4f1eb;
+  transition:
+    transform 0.18s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+    opacity 0.18s;
+  will-change: transform;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.itemContainer:last-child {
+  border-bottom: none;
+}
+
+.itemContainer.is-dragging {
+  opacity: 0;
+  /* pointer-events: none; */
+}
+
+.itemContainer.is-dragging .resultText {
+  cursor: grabbing;
+}
+
+.itemAndTagBox {
+  padding: 0px 0px 0px 2px;
+}
+
+.itemContainer.selected .itemAndTagBox {
+  border-left: 4px solid var(--accent);
+}
+
+.showOnSelectBtns {
+  display: none;
+}
+
+.itemContainer.selected .showOnSelectBtns {
+  display: flex;
+}
+
+.itemContainer.selected .item {
+  cursor: default;
+}
+
+.itemContainer.selected {
+  background: rgba(0, 0, 0, 0.04);
+}
+
+.itemContainer.selected .resultText {
+  font-size: 12px;
+  font-weight: 550;
+}
+
+.itemContent {
+  height: 0;
+  overflow: hidden;
+
+  /* transition:
+    height 0.15s cubic-bezier(0.4, 0, 0.2, 1),
+    padding 0.15s cubic-bezier(0.4, 0, 0.2, 1); */
+  padding: 0 22px;
+
+  transition: height 0.15s ease, opacity 0.15s ease, padding 0.15s ease;
+
+  color: #1a1a1a;
+  interpolate-size: allow-keywords;
+  /* Enables 'auto' animation */
+}
+
+.itemContainer.open .itemContent {
+  height: fit-content;
+  padding: 0 22px 20px;
+}
+
+.itemContainer.open .DropDownIcon {
+  transform: rotate(0deg);
+}
+
+.itemContainer.open .DropDownIcon svg {
+  /* stroke: #f0ece4; */
+  transform: rotate(180deg);
+}
+
+.resultText {
+  word-break: break-word;
+  overflow-wrap: break-word;
+  white-space: normal;
+  display: block;
+  width: 100%;
+  margin: auto;
+  font-size: 12px;
+  font-weight: 200;
+}
+
+/* .resultText mark {
+  background: #fde68a;
+  color: #92400e;
+  padding: 0 1px;
+} */
+.contentText {
+  font-size: 14px;
+  line-height: 1.5;
+  overflow-wrap: break-word;
+}
+
+.DropDownIcon {
+  width: 25px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition:
+    background 0.2s,
+    transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  margin-left: auto;
+  cursor: pointer;
+  background: none;
+  border: none;
+}
+
+.DropDownIcon svg {
+  width: 15px;
+  height: 15px;
+  stroke: #6b5e4e;
+  stroke-width: 2.5;
+  fill: none;
+  transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Edit inputs (made visible by notes/edit-mode.css) */
+.input-key {
+  display: none;
+  width: 100%;
+  padding: 5px;
+}
+
+.input-content {
+  display: none;
+  width: 100%;
+  min-height: 100px;
+  overflow-wrap: break-word;
+  field-sizing: content;
+  font-size: 14px;
+  line-height: 1.5;
+  padding: 5px;
+  white-space: pre-line;
+  resize: none;
+}
+
+.content {
+  max-height: 0;
+  overflow: hidden;
+  transition:
+    max-height 0.38s cubic-bezier(0.4, 0, 0.2, 1),
+    padding 0.3s;
+  padding: 0 22px;
+}
+
+.toggle {
+  all: unset;
+  width: 100%;
+  background: none;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: start;
+  /* gap: 12px; */
+  text-align: left;
+}

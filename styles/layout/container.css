@@ -1,0 +1,68 @@
+/* Panel shell: the body container, the overlays (default / hotkeys / settings)
+   and the scrolling #results list area. */
+
+.container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background-color: var(--bg);
+  background-image: radial-gradient(ellipse at 50% 0%,
+      rgba(0, 255, 136, 0.05) 0%,
+      transparent 60%);
+  color: white;
+}
+
+.ff-container {
+  display: flex;
+  height: 100vh;
+  flex-direction: column;
+  background: none;
+  color: white;
+  font-family: "IBM Plex Mono", monospace;
+  border-radius: 16px;
+  /* position: fixed;
+  top: 0px;
+  left: 8px; */
+  width: calc(100% - 4px);
+  border-radius: 4px;
+
+  overflow: hidden;
+  /* no scroll, no scrollbar */
+
+}
+
+#results {
+  /* display: flex;
+  flex-direction: column; */
+  /* margin-top: 2px; */
+  position: relative;
+  scrollbar-width: none;
+  scrollbar-color: var(--border) transparent;
+  background: #f4f1eb;
+  /* flex: 1; */
+  min-height: 0;
+  height: calc(100% - 85px);
+  overflow-y: auto;
+  padding-left: 1px;
+}
+
+.ff-overlay {
+  height: calc(100% - 40px);
+
+}
+
+.ff-overlay.hidden {
+  width: 0;
+  height: 0;
+  overflow: hidden;
+  flex-grow: 0;
+}
+
+/* overlay backgrounds */
+#setting-overlay {
+  background: #f4f1eb;
+}
+
+#hotkey-overlay {
+  background: #f4f1eb;
+}

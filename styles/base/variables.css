@@ -1,0 +1,49 @@
+/* Design tokens (colors, borders, shadows) shared by every panel file. */
+
+:root {
+  /* --bg: #0d0d0d; */
+  --bg: #0d0d0d;
+  --searchInputBorder: #38bdf8;
+  --activeItemBorder: #1e293b;
+  --accent: #00ff88;
+  --accent: #1a1a1a;
+  --match: #00ff88;
+  --border: #222;
+  --surface: #141414;
+
+  /* cancel button */
+
+  --color-surface: #ffffff;
+  --color-border: rgba(0, 0, 0, 0.12);
+  --color-border-hover: rgba(0, 0, 0, 0.25);
+  --color-bg-danger: #fcebeb;
+  --color-text-secondary: #6b6b68;
+  --color-text-danger: #a32d2d;
+  --color-text-success: #69b5007a;
+  --color-text-sucess-hover: #72c500;
+
+  /* delete area */
+  --color-bg-success: #173404;
+  --color-border-success: #3b6d11;
+  --color-border-danger: #f09595;
+
+  /* fc tags */
+  --fc-bg: #ffffff;
+  --fc-border: #e8e8ea;
+  --fc-text: #1a1a1a;
+  --fc-text-muted: #8a8a92;
+  --fc-hover: #f6f6f8;
+  --fc-accent: #6e56cf;
+  --fc-accent-soft: #e8dfff;
+
+  /* ghost styles */
+  --surface-2: #ffffff;
+  --border-strong: rgba(0, 0, 0, 0.2);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.4), 0 1px 3px rgba(0, 0, 0, 0.3);
+  --border-accent: #378add;
+
+  /* Icons invert color hover when buttons that turn dark when hovered over */
+
+  --color-text-secondary: #6b6b68;
+
+}

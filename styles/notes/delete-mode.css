@@ -1,0 +1,56 @@
+/* Multi-select delete mode: row checkboxes and the
+   "Select to Delete" header button states. */
+
+.checkbox-group {
+  display: none;
+  align-items: center;
+}
+
+.checkbox-group.active {
+  display: flex;
+}
+
+.item-checkbox {
+  width: 20px;
+  height: 20px;
+  border: 1.5px solid #e2ddd6;
+  border-radius: 4px;
+  background: #f4f1eb;
+  cursor: pointer;
+  margin-right: 5px;
+}
+
+.toggle-delete-mode {
+  display: flex;
+}
+
+.toggle-delete-mode:hover .trash-icon {
+  stroke: var(--color-text-secondary);
+}
+
+
+.select-to-delete-before {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.select-to-delete-after {
+  display: none;
+}
+
+.toggle-delete-mode.active .select-to-delete-before {
+  display: none;
+}
+
+.toggle-delete-mode.active .select-to-delete-after {
+  display: flex;
+}
+
+.delete-mode {
+  display: none;
+}
+
+.delete-mode.active {
+  display: flex;
+}

@@ -1,3 +1,5 @@
+/* On/off toggle switch (.switch + .slider). Used in the search row and settings. */
+
 /* The switch - the box around the slider */
 .switch {
     position: relative;
@@ -60,5 +62,3 @@ input:checked+.slider:before {
 .slider.round:before {
     border-radius: 50%;
 }
-
-/* The switch - the box around the slider */

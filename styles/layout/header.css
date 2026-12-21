@@ -1,0 +1,206 @@
+/* Top bar: logo + title, the pill-button row, header icon buttons
+   (resize, add notes, bookmark/notes toggle, settings) and the responsive
+   breakpoints that collapse it as the panel narrows. */
+
+.ff-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 4px 18px 0px 18px;
+  /* border-bottom: 1.5px solid #e2ddd6; */
+  background: #f4f1eb;
+  flex-shrink: 0;
+  height: 36px;
+
+  /* fills corners */
+}
+
+.ff-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.ff-icon-box {
+  width: 32px;
+  height: 32px;
+  background: #1a1a1a;
+  border-radius: 9px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.ff-icon-box svg {
+  width: 15px;
+  height: 15px;
+  stroke: #f5f3ef;
+  fill: none;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.ff-title-group {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.ff-title {
+  font-family: "Cabinet Grotesk", monospace;
+  font-weight: 700;
+  font-size: 14px;
+  color: #1a1a1a;
+  letter-spacing: -0.01em;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.ff-subtitle {
+  font-size: 9px;
+  color: #a09890;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.ff-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ff-buttons {
+  display: flex;
+  padding: 4px 18px 4px 18px;
+  border-bottom: 1.5px solid #e2ddd6;
+  gap: 5px;
+  height: 39.5px;
+  justify-content: end;
+  background: #f4f1eb;
+}
+
+/* Let the header shrink instead of overflowing the panel. */
+.ff-buttons>* {
+  min-width: 0;
+}
+
+.ff-actions,
+.ff-actions>* {
+  flex-shrink: 0;
+}
+
+/* ------------------------------------------------------------
+   Responsive header: collapse in stages as the panel narrows
+   (the iframe viewport width equals the panel width).
+   ------------------------------------------------------------ */
+
+/* 1. Drop the title text */
+@media (max-width: 632px) {
+  .ff-title-group {
+    display: none;
+  }
+}
+
+/* 2. Icon-only pill buttons (labels remain as tooltips) */
+@media (max-width: 525px) {
+  .ff-buttons {
+    padding: 4px 8px;
+  }
+
+  .ff-left {
+    display: none;
+  }
+
+  .ff-pill-btn .btn-label {
+    display: none;
+  }
+
+  .ff-pill-btn {
+    padding: 0 8px;
+  }
+}
+
+/* 3. Very narrow: wrap onto extra rows instead of cropping */
+@media (max-width: 360px) {
+  .ff-buttons {
+    height: auto;
+    flex-wrap: wrap;
+  }
+
+  .ff-actions {
+    flex-shrink: 1;
+    width: 100%;
+  }
+
+  .ff-actions,
+  .ff-actions>#leftButtonContainer {
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    row-gap: 4px;
+  }
+}
+
+.settings-button {
+  border: none;
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  /* margin-left: auto;  */
+}
+
+.settings-button svg {
+  border: none;
+  width: 25px;
+  height: 25px;
+  stroke: #000;
+}
+
+/* Bookmark / notes mode toggle button: shows the icon for the other mode */
+#toggleBookmarkModeBtn .notesUI {
+  display: none;
+}
+
+#toggleBookmarkModeBtn.active .bookmarksUI {
+  display: none;
+}
+
+#toggleBookmarkModeBtn.active .notesUI {
+  display: block;
+}
+
+#resizeButton.expandMode .frameCorners {
+  display: block;
+
+}
+
+#resizeButton.expandMode .resizeBtn {
+  display: none;
+}
+
+#resizeButton.resizeMode .frameCorners {
+  display: none;
+
+}
+
+#resizeButton.resizeMode .resizeBtn {
+  display: block;
+}
+
+
+
+
+
+#addNotesButton svg {
+  /* stroke: var(--color-text-secondary); */
+  fill: #000;
+  transition: stroke 0.15s
+}
+
+#addNotesButton:hover svg {
+  fill: var(--color-text-secondary);
+}

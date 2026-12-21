@@ -1,0 +1,43 @@
+/* ============================================================
+   Panel stylesheet: the single entry point loaded by fuzzy.html.
+   The panel is the iframe that holds search, notes and bookmarks.
+
+   ORDER MATTERS. Later files win ties between equally specific
+   selectors. Add a new file in the group it belongs to; see
+   styles/README.md for what goes where.
+   ============================================================ */
+
+/* Base: fonts first (an @import must come before any rule) */
+@import url("base/fonts.css");
+@import url("base/variables.css");
+@import url("base/reset.css");
+
+/* Layout: the panel's fixed regions, top to bottom */
+@import url("layout/container.css");
+@import url("layout/header.css");
+@import url("layout/search.css");
+@import url("layout/footer.css");
+
+/* Components: reusable pieces */
+@import url("components/buttons.css");
+@import url("components/switch.css");
+@import url("components/tooltip.css");
+
+/* Notes: the main list and its modes */
+@import url("notes/list.css");
+@import url("notes/tags.css");
+@import url("notes/actions.css");
+@import url("notes/edit-mode.css");
+@import url("notes/delete-mode.css");
+
+/* Features: other views and modes */
+@import url("features/settings.css");
+@import url("features/bookmarks.css");
+@import url("features/tag-manager.css");
+@import url("features/minimal-mode.css");
+
+/* Rendered note content */
+@import url("components/markdown.css");
+
+/* Utilities: always last */
+@import url("base/utilities.css");

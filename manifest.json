@@ -53,7 +53,7 @@
         "content_scripts/init.js"
       ],
       "css": [
-        "styles/content.css"
+        "styles/content-script.css"
       ],
       "run_at": "document_end"
     }

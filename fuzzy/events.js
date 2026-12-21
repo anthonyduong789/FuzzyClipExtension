@@ -171,6 +171,9 @@ export function initDeleteMode(state, domRefs) {
       "active",
       state.mode === "deleteNotes",
     );
+    domRefs.toggleProjectTags.style.display =
+      state.mode === "deleteNotes" ? "none" : "flex";
+
     state.ui.checkboxes.clear();
     state.ui.selectAll = false;
     triggerRender(state, domRefs);

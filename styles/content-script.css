@@ -1,3 +1,8 @@
+/* Injected into every web page by the content script (see manifest.json).
+   Styles the floating wrapper around the panel iframe and its resize
+   handles, so keep selectors specific: they share the host page's cascade.
+   The panel's own styles live in panel.css. */
+
 .wrapper.active {
   border: 1.5px solid #141312;
 }

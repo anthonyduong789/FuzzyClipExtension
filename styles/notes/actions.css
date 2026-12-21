@@ -1,0 +1,143 @@
+/* Per-note action buttons: copy, edit, delete (trash) and the
+   confirm / cancel buttons that slide in. */
+
+.edit-btns {
+  display: none;
+}
+
+.edit-group {
+  display: flex;
+  align-items: center;
+  position: relative;
+}
+
+.edit-btn {
+  width: 26px;
+  height: 26px;
+  background: rgb(44, 44, 42);
+  cursor: pointer;
+  border-radius: 25%;
+}
+
+.copy-group {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+}
+
+.copy-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 25%;
+  border: 1px solid #ddd;
+  background: #fff;
+  cursor: pointer;
+  transition:
+    background 0.2s,
+    border-color 0.2s;
+  position: relative;
+}
+
+.copy-btn:hover {
+  background: #f0f0f0;
+  border-color: #bbb;
+}
+
+.copy-btn.copied {
+  background: #f0fdf4;
+  border-color: #86efac;
+}
+
+.icon {
+  position: absolute;
+  transition:
+    opacity 0.15s,
+    transform 0.15s;
+}
+
+.icon-copy {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.icon-check {
+  opacity: 0;
+  transform: scale(0);
+}
+
+.copied .icon-copy {
+  opacity: 0;
+  transform: scale(0);
+}
+
+.copied .icon-check {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* trash section for notes */
+.delete-group {
+  display: flex;
+  align-items: center;
+  position: relative;
+}
+
+.trash-btn {
+  width: 26px;
+  height: 26px;
+  border-radius: 25%;
+  background: var(--color-surface);
+  border: 0.5px solid var(--color-border-hover);
+}
+
+.trash-btn:hover {
+  background: var(--color-bg-danger);
+
+}
+
+.trash-icon {
+  stroke: #000;
+  transition: stroke 0.15s;
+}
+
+.trash-btn:hover .trash-icon {
+  stroke: var(--color-text-secondary);
+}
+
+.action-btns {
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  max-width: 0;
+  opacity: 0;
+  /* transition: */
+  /*   max-width 0.35s cubic-bezier(0.4, 0, 0.2, 1), */
+  /*   opacity 0.25s ease, */
+  /*   margin-left 0.35s cubic-bezier(0.4, 0, 0.2, 1); */
+  margin-left: 0;
+}
+
+.action-btns.open {
+  max-width: 120px;
+  opacity: 1;
+}
+
+.confirm-btn {
+  width: 25px;
+}
+
+.confirm-btn:hover svg {
+  stroke: var(--color-text-sucess-hover);
+}
+
+.cancel-btn {
+  width: 25px;
+}
+
+.cancel-btn:hover svg {
+  stroke: var(--color-text-danger);
+}

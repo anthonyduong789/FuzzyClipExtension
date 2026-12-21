@@ -1,0 +1,8 @@
+/* Single-purpose helper classes. Imported last so they win ties. */
+
+.hidden {
+  width: 0;
+  height: 0;
+  overflow: hidden;
+  flex-grow: 0;
+}

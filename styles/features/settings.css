@@ -1,0 +1,63 @@
+/* Settings overlay. */
+
+/* HIGHLIGHT SUGGESTION ROW */
+.ff-highlight-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 16px;
+  background: none;
+  flex-wrap: wrap;
+}
+
+.ff-hl-label {
+  font-size: 10px;
+  color: #a09880;
+  white-space: nowrap;
+}
+
+.ff-hl-swatch {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 9px;
+  border-radius: 5px;
+  font-size: 10px;
+  cursor: pointer;
+  border: 1.5px solid transparent;
+  transition: all 0.12s;
+  font-family: "IBM Plex Mono", monospace;
+}
+
+.ff-hl-swatch.amber {
+  background: #fde68a;
+  color: #92400e;
+}
+
+.ff-hl-swatch.green {
+  background: #bbf7d0;
+  color: #14532d;
+}
+
+.ff-hl-swatch.blue {
+  background: #bfdbfe;
+  color: #1e3a8a;
+}
+
+.ff-hl-swatch.pink {
+  background: #fce7f3;
+  color: #831843;
+}
+
+.ff-hl-swatch.coral {
+  background: #fed7aa;
+  color: #7c2d12;
+}
+
+.ff-hl-swatch.selected {
+  border-color: #1a1a1a;
+}
+
+.ff-hl-swatch:hover {
+  opacity: 0.8;
+}

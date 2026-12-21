@@ -1,0 +1,90 @@
+/* Shared button styles: header pill buttons, the close button, and the
+   .btn base used by small icon buttons (note actions, tag manager).
+   Keep this before notes/ and features/: .trash-btn, .confirmTagEditBtn,
+   etc. override .btn's border and rely on loading after it. */
+
+.ff-pill-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 30px;
+  padding: 0 12px;
+  background: #fff;
+  border: 1.5px solid #ddd8d0;
+  border-radius: 999px;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 11px;
+  color: #5a534a;
+  cursor: pointer;
+  transition: all 0.15s;
+  white-space: nowrap;
+}
+
+/* .ff-pill-btn svg {
+  width: 11px;
+  height: 11px;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  opacity: 0.6;
+} */
+.ff-pill-btn:hover {
+  background: #1a1a1a;
+  border-color: #1a1a1a;
+  color: #f5f3ef;
+}
+
+.ff-pill-btn:hover svg {
+  opacity: 1;
+}
+
+.ff-close-btn {
+  width: 30px;
+  height: 30px;
+  background: #fff;
+  border: 1.5px solid #ddd8d0;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.15s;
+  flex-shrink: 0;
+}
+
+.ff-close-btn svg {
+  width: 10px;
+  height: 10px;
+  stroke: #a09890;
+  fill: none;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  transition: stroke 0.15s;
+}
+
+.ff-close-btn:hover {
+  background: #fee2e2;
+  border-color: #fca5a5;
+}
+
+.ff-close-btn:hover svg {
+  stroke: #ef4444;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  border: none;
+  border-radius: 25%;
+  transition:
+    background 0.15s,
+    transform 0.1s,
+    opacity 0.2s;
+  flex-shrink: 0;
+}
+
+.btn:active {
+  transform: scale(0.92);
+}

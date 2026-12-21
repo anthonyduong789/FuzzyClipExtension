@@ -1,0 +1,52 @@
+/* Edit mode: rules that apply while a note has .itemContainer.edit. */
+
+.itemContainer.edit .tags-group {
+  display: none;
+}
+
+.itemContainer.edit .add-tag-btn-container {
+  display: none;
+}
+
+.itemContainer.edit .edit-btns {
+  display: flex;
+  justify-content: end;
+  padding-right: 9px;
+}
+
+.itemContainer.edit .input-key {
+  display: flex;
+}
+
+.itemContainer.edit .input-content {
+  display: flex;
+}
+
+.itemContainer.edit .contentText {
+  display: none;
+}
+
+.itemContainer.edit .edit-group {
+  display: none;
+}
+
+.itemContainer.edit .delete-group {
+  display: none;
+}
+
+.itemContainer.edit .copy-group {
+  display: none;
+}
+
+.itemContainer.edit .DropDownIcon svg {
+  transform: rotate(180deg);
+}
+
+.itemContainer.edit .resultText {
+  display: none;
+}
+
+.itemContainer.edit .itemContent {
+  height: fit-content;
+  padding: 4px 9px 4px 9px;
+}

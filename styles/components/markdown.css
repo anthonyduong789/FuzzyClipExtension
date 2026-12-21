@@ -1,7 +1,6 @@
 /* ------------------------------------------------------------
    Markdown in note content (rendered by fuzzy/markdown.js)
    ------------------------------------------------------------ */
-
 .markdown> :first-child {
     margin-top: 0;
 }

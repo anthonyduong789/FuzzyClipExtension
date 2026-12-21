@@ -99,7 +99,7 @@ wrapper.appendChild(resizeBottomBar);
 
 const resizeLeftBottomBar = document.createElement("div");
 
-// Size, position and look come from the .h-sw class in content.css.
+// Size, position and look come from the .h-sw class in styles/content-script.css.
 // Don't add clip-path here: it would clip the ::after grip.
 resizeLeftBottomBar.style.cssText = `
     position: absolute;

@@ -1,0 +1,28 @@
+/* Bookmark mode: the bookmark rows shown instead of notes. */
+
+.bookmarkContainer {
+
+  list-style: none;
+  padding: 6px 10px;
+  border-bottom: 1px solid #ddd;
+}
+
+.bookmarkContainer.selected {
+  background: rgba(0, 0, 0, 0.06);
+
+}
+
+.bookmarkContainer .top-half {
+  /* font-size: 16px; */
+  line-height: 1.1em;
+  color: black;
+  font-size: 12px
+}
+
+.bookmarkContainer .bot-half {
+  /* font-size: 15px; */
+  font-size: 14px;
+  margin-top: 3px;
+  padding: 2px 0;
+  color: #224684;
+}

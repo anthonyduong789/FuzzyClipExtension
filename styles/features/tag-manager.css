@@ -1,21 +1,17 @@
+/* Project tag manager popover (the "Tags" button): list, inline edit,
+   add row, validation errors and confirm / cancel buttons. */
+
 .manager-wrap {
   position: relative;
   display: inline-block;
 }
 
 #toggleProjectTags {
-  /* padding: 8px 14px;
-  border: 1px solid #ccc;
-  border-radius: 6px;
-  background: #fff;
-  cursor: pointer;
-  font-size: 14px;
-  white-space: nowrap; */
 
   display: flex;
   align-items: center;
   border-radius: 6px;
-  background: #fff;
+  /* background: #fff; */
   gap: 6px;
   height: 30px;
   padding: 0 12px;
@@ -28,9 +24,9 @@
   white-space: nowrap;
 }
 
-#toggleProjectTags:hover {
+/* #toggleProjectTags:hover {
   background: #f0f0f0;
-}
+} */
 
 .popover {
   display: none;
