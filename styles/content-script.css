@@ -47,12 +47,25 @@
   left: 0px;
   width: var(--fc-left-corner-resize-box-width);
   height: 24px;
+  position: relative;
+  /* makes the box the reference point */
   cursor: nesw-resize;
-  border-radius: 16px;
+  border-radius: 4px;
   background-color: #ece8e0;
 }
 
-.h-sw::after {
+.h-sw svg {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 16px;
+  height: 16px;
+  transform: rotate(90deg);
+  fill: #000;
+  stroke: #000;
+}
+
+.h-sww::after {
   content: "";
   position: absolute;
   /* left: 7px;

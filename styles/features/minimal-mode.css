@@ -9,8 +9,10 @@
 }
 
 .ff-container.minmal #results {
-  height: calc(100% - 57.5px);
+  height: calc(100% - var(--fc-left-corner-resize-box-width) - 57.5px);
+  min-height: min-content;
 }
+
 
 .ff-container.minmal .ff-footer {
   display: none;
