@@ -53,6 +53,7 @@
         "content_scripts/init.js"
       ],
       "css": [
+        "styles/base/shared-sizes.css",
         "styles/content-script.css"
       ],
       "run_at": "document_end"

@@ -16,6 +16,7 @@ styles/
 ├── base/
 │   ├── fonts.css           web font import (must stay the first import)
 │   ├── variables.css       :root design tokens
+│   ├── shared-sizes.css    --fc- sizes shared with content-script.css
 │   ├── reset.css           global reset
 │   └── utilities.css       .hidden and other helpers (imported last)
 ├── layout/                 the panel's fixed regions, top to bottom
@@ -43,7 +44,7 @@ styles/
 
 ## Where does new CSS go?
 
-- **A new color, size or shadow used in more than one place:** add a variable to `base/variables.css`.
+- **A new color, size or shadow used in more than one place:** add a variable to `base/variables.css`. If `content-script.css` (the host page) needs it too, put it in `base/shared-sizes.css` with an `--fc-` prefix instead.
 - **Something reused across screens** (a button style, badge or popover): add it to `components/`.
 - **Something that belongs to one screen or mode:** add it to that file in `notes/` or `features/`.
 - **A brand-new screen or mode:** create `features/<name>.css` and add an `@import` for it to `panel.css`.

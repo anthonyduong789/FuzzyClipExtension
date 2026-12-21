@@ -10,6 +10,7 @@
 /* Base: fonts first (an @import must come before any rule) */
 @import url("base/fonts.css");
 @import url("base/variables.css");
+@import url("base/shared-sizes.css");
 @import url("base/reset.css");
 
 /* Layout: the panel's fixed regions, top to bottom */

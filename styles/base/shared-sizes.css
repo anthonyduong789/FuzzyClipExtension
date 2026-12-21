@@ -1,0 +1,10 @@
+/* Sizes shared by the panel iframe (via panel.css) and the host page
+   (injected before content-script.css, see manifest.json). They are two
+   separate documents, so each loads its own copy of this file.
+
+   This file is injected into every web page's :root, so keep it to
+   --fc- prefixed variables only, to avoid clashing with the page's own. */
+
+:root {
+  --fc-left-corner-resize-box-width: 24px;
+}
