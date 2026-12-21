@@ -1,14 +1,7 @@
 /* Minimal UI mode (body.ff-container.minmal, toggled by the
    "Minimize UI" switch / ctrl+m): hides header, buttons and footer. */
 
-.ff-container.minmal {
-  /* display: block; */
-  background: none;
-  /* height: auto; */
-  /* top: 8px; */
-  /* box-shadow: 0px 2px 10px rgba(0, 0, 0, 0.8);
-  border: 1px solid #aaa; */
-}
+
 
 .ff-container.minmal .ff-overlay {
   height: min-content;

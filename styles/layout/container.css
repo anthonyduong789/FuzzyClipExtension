@@ -16,7 +16,7 @@
   display: flex;
   height: 100vh;
   flex-direction: column;
-  background: none;
+  background: #f5f2ec;
   color: white;
   font-family: "IBM Plex Mono", monospace;
   border-radius: 16px;
